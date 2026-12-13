@@ -250,3 +250,6 @@ body:has(#podium.active) .plat{text-shadow:none}
 .plat.p1>span{background:rgba(90,40,0,.85)}
 @keyframes champGlow{from{box-shadow:inset 0 0 0 3px rgba(255,240,150,.4),0 0 22px 4px rgba(255,214,70,.55)}to{box-shadow:inset 0 0 0 3px rgba(255,250,190,.8),0 0 50px 14px rgba(255,220,80,.95)}}
 @media (prefers-reduced-motion:reduce){.plat.p1{animation:none}}
+
+/* English question: honour line breaks (\n) so the month list in "Which month is missing?" sits on its own line */
+.qen{white-space:pre-line}
