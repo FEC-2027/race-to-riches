@@ -4,7 +4,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const KEY = 'rtr_state_v1';
 const practiceQ = typeof practiceQuestion !== 'undefined' ? practiceQuestion : null; // optional warm-up question, never scored
-const N = questions.length, COLORS = ['blue', 'yellow', 'green', 'red'], BTNS = [10, 30, 60, 100];
+const N = questions.length, COLORS = ['blue', 'yellow', 'green', 'red'], BTNS = [350, 500, 750, 1000];
 
 /* ---------- State ---------- */
 const fresh = () => ({
