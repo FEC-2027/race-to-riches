@@ -318,6 +318,7 @@ $('#btnSettingsHome').onclick = () => show('home');
 $('#bSkip').onclick = () => { if (phase !== 'reveal') reveal(); };
 $('#bNext').onclick = next; $('#bPrev').onclick = prev;
 
+$('#btnHomeFs').onclick = toggleFs;
 $('#bFs').onclick = toggleFs; $('#bHome').onclick = goHome;
 $('#btnPUndo').onclick = undoPodium;
 $('#btnPReplay').onclick = () => { clearTimeout(podTimer); podMode = 'auto'; autoRun = true; S.podium = []; lastAdded = -1; playPodMusic(); podStart = performance.now(); renderPodium(); };
