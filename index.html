@@ -16,10 +16,10 @@
 #bar #volBox{position:static}
 #volume{width:clamp(70px,9vw,140px);accent-color:var(--gold);cursor:pointer}
 #volPct{min-width:3em;text-align:right}
-/* Homepage: Full Screen sits under Let's Begin, team names button in the bottom-left corner */
-#btnHomeFs{margin-top:calc(var(--vh)*3)}
-#btnHomeSettings{position:absolute;left:2vw;bottom:calc(var(--vh)*3.2);margin:0}
-@media (max-aspect-ratio:1/1),(max-width:820px){#btnHomeSettings{bottom:calc(var(--vh)*12);font-size:13px;padding:.6em 1em}}
+/* Homepage: team names button sits under Let's Begin, Full Screen in the bottom-left corner */
+#btnHomeSettings{margin-top:calc(var(--vh)*3)}
+#btnHomeFs{position:absolute;left:2vw;bottom:calc(var(--vh)*3.2);margin:0;font-size:clamp(18px,2.2vw,36px)}
+@media (max-aspect-ratio:1/1),(max-width:820px){#btnHomeFs{bottom:calc(var(--vh)*12);font-size:16px;padding:.6em 1em}}
 </style>
 </head>
 <body>
@@ -35,9 +35,9 @@
   </div>
   <button class="btn start" id="btnStart">LET'S BEGIN >>> </button>
   <div class="row">
-    <button class="btn" id="btnHomeFs">Full Screen</button>
+    <button class="btn small" id="btnHomeSettings">CHANGE TEAM NAMES</button>
   </div>
-  <button class="btn" id="btnHomeSettings">CHANGE TEAM NAMES</button>
+  <button class="btn" id="btnHomeFs">Full Screen</button>
 </section>
 
 <!-- SETTINGS -->
