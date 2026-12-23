@@ -10,6 +10,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* Master volume bar */
+#volBox{position:fixed;z-index:25;left:8px;top:calc(env(safe-area-inset-top,0px) + 8px);display:flex;align-items:center;gap:6px;padding:4px 10px;background:rgba(10,20,80,.92);border:1.5px solid var(--gold);border-radius:10px;color:var(--ivory);font-size:14px}
+#bar #volBox{position:static}
+#volume{width:clamp(70px,9vw,140px);accent-color:var(--gold);cursor:pointer}
+#volPct{min-width:3em;text-align:right}
+</style>
 </head>
 <body>
 <div class="mall" id="mall"></div>
@@ -72,6 +79,13 @@
     <button class="btn small" id="btnPHome">RETURN TO MAIN MENU</button>
   </div>
 </section>
+
+<!-- MASTER VOLUME -->
+<div id="volBox">
+  <span id="volIcon" aria-hidden="true">🔊</span>
+  <input type="range" id="volume" min="0" max="100" step="1" value="100" aria-label="Game volume">
+  <span id="volPct">100%</span>
+</div>
 
 <!-- TEACHER BAR -->
 <div id="bar">
