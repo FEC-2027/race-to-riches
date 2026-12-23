@@ -217,7 +217,8 @@ function goHome() { practice = false; clearTimeout(podTimer); stopTimer(); stopM
 function toggleFs() {
   const d = document, el = d.documentElement, on = d.fullscreenElement || d.webkitFullscreenElement;
   try {
-    if (!on) { const f = el.requestFullscreen || el.webkitRequestFullscreen; f ? f.call(el) : toast('Full-screen is not available here – on iPad use Share > Add to Home Screen'); }
+    if (!on) { const f = el.requestFullscreen || el.webkitRequestFullscreen; if (!f) return toast('Full-screen is not available here – on iPad use Share > Add to Home Screen');
+      const r = f.call(el); if (r) r.catch(() => toast('Full-screen was blocked – open the game in its own browser tab')); }
     else (d.exitFullscreen || d.webkitExitFullscreen).call(d);
   } catch (e) {}
 }
