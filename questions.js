@@ -2,12 +2,12 @@
 // ja: the Japanese translation, shown in ONE small line under the English question. Type it between the quotation marks.
 //     Leave it as "" (empty) to show no Japanese for that question.
 const questions = [
-  { question: "How do you say “これをどうぞ” in English?", ja: "何かを渡すときに 、「これをどうぞ」は英語で何と言いますか？", options: { blue: "Who are you?", yellow: "Here you are.", green: "How are you?", red: "Excuse me." }, correctAnswer: "yellow" },
-  { question: "What day is it today?", ja: "今日は何曜日ですか？", options: { blue: "Friday", yellow: "Wednesday", green: "Monday", red: "Sunday" }, correctAnswer: "blue" },
-  { question: "Which month is missing?\nJanuary · February · March · April · May · July · August · September · October · November · December", ja: "抜けている月は何月ですか？", options: { blue: "4月", yellow: "6月", green: "8月", red: "10月" }, correctAnswer: "yellow" },
-  { question: "Which month is missing?\n9月 · 6月 · 3月 · 4月 · 2月 · 1月 · 12月 · 8月 · 5月 · 11月 · 7月", ja: "抜けている月は何月ですか？", options: { blue: "June", yellow: "August", green: "October", red: "December" }, correctAnswer: "green" },
-  { question: "Which translation is wrong?", ja: "英語と日本語の組み合わせが間違っているものはどれですか？", options: { blue: "金 — gold", yellow: "なす — eggplant", green: "うし — cow", red: "Tuesday — 木曜日" }, correctAnswer: "red" },
-  { question: "Which one is a fruit?", ja: "", options: { blue: "Carrot", yellow: "Potato", green: "Onion", red: "Mango" }, correctAnswer: "red" },
+  { question: "How do you say “これをどうぞ” in English?", ja: "何かを渡すときに 、「これをどうぞ」は英語で何と言いますか？", options: { blue: "Who are you?", yellow: "Here you are.", green: "How are you?", red: "Thank you." }, correctAnswer: "yellow" },
+  { question: "What day is it today?", ja: "今日は何曜日ですか？", options: { blue: "It's Friday.", yellow: "It's Wednesday.", green: "It's Monday.", red: "It's Sunday." }, correctAnswer: "blue" },
+  { question: "Which month is missing?\nJanuary · February · March · April · May · July \n August · September · October · November · December", ja: "抜けている月は何月ですか？", options: { blue: "4月", yellow: "6月", green: "8月", red: "10月" }, correctAnswer: "yellow" },
+  { question: "Which month is missing?\n9月 · 6月 · 3月 · 4月 · 2月 · 1月 \n 12月 · 8月 · 5月 · 11月 · 7月", ja: "抜けている月は何月ですか？", options: { blue: "June", yellow: "August", green: "October", red: "December" }, correctAnswer: "green" },
+  { question: "Which translation is wrong?", ja: "英語と日本語の訳の組み合わせが間違っているものはどれですか？", options: { blue: "金 — gold", yellow: "会う — meet ", green: "木曜日 — Thursday", red: "買う — cow" }, correctAnswer: "red" },
+  { question: "He is a ", ja: "", options: { blue: "Carrot", yellow: "Potato", green: "Onion", red: "Mango" }, correctAnswer: "red" },
   { question: "'I ___ a student.' Fill in the blank.", ja: "", options: { blue: "am", yellow: "is", green: "are", red: "be" }, correctAnswer: "blue" },
   { question: "What colour do you get from mixing blue and yellow?", ja: "", options: { blue: "Purple", yellow: "Orange", green: "Green", red: "Brown" }, correctAnswer: "green" },
   { question: "Which word is a synonym of 'big'?", ja: "", options: { blue: "Tiny", yellow: "Huge", green: "Thin", red: "Short" }, correctAnswer: "yellow" },
