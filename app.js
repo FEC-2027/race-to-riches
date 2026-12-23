@@ -44,7 +44,9 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.id); toast.id = setTimeout(() => t.classList.remove('show'), 1800); }
 function show(id) {
   $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
-  document.body.classList.toggle('ingame', id === 'game'); setBar();
+  document.body.classList.toggle('ingame', id === 'game');
+  if (id === 'game') $('#bar').insertBefore($('#volBox'), $('#bNext')); else document.body.appendChild($('#volBox')); // volume bar: in the teacher bar during the game, top-left elsewhere
+  setBar();
   $('#mall').classList.toggle('dim', id !== 'home');
   $('#mall').classList.toggle('art', id === 'home' && !!artUrl);
   if (id !== 'podium') { stopFx(); clearTimeout(podTimer); stopSfx(['applause']); }
@@ -79,7 +81,7 @@ function pickTrack() { // shuffled "bag" so every track plays once before any re
 function stopMusic() { tracks.forEach(t => { t.pause(); try { t.currentTime = 0; } catch (e) {} }); }
 function playMusic() { stopMusic(); cur = pickTrack(); if (!cur) return; const p = cur.play(); if (p) p.catch(() => toast('Music could not play – check the audio files in assets/')); }
 function unlockAudio() { // called from the START click so iPad/Chrome allow playback later
-  [...tracks, ...Object.values(sfx), bgHome, bgPod].forEach(t => { t.muted = true; const p = t.play(); const done = () => { t.pause(); try { t.currentTime = 0; } catch (e) {} t.muted = false; }; p ? p.then(done).catch(done) : done(); });
+  [...tracks, ...Object.values(sfx), bgHome, bgPod].forEach(t => { t.muted = true; const p = t.play(); const done = () => { t.pause(); try { t.currentTime = 0; } catch (e) {} t.muted = master === 0; }; p ? p.then(done).catch(done) : done(); });
 }
 
 /* ---------- Sound effects: gong (answer reveal), points (+ buttons), applause (podium) ---------- */
@@ -107,6 +109,23 @@ function stopPodMusic() { bgPod.pause(); try { bgPod.currentTime = 0; } catch (e
   if (homeWant && bgHome.paused && !S.mute && !(e.target.closest && e.target.closest('#btnStart'))) { const p = bgHome.play(); if (p) p.catch(() => {}); }
 }));
 function stopSfx(names) { (names || Object.keys(sfx)).forEach(k => { const a = sfx[k]; if (a) { a.pause(); try { a.currentTime = 0; } catch (e) {} } }); }
+
+/* ---------- Master volume: one slider for all music and sound effects ---------- */
+const VOL_KEY = 'rtr_volume'; // saved separately, so starting a new game keeps the volume
+const allAudio = [...tracks, ...Object.values(sfx), bgHome, bgPod];
+allAudio.forEach(a => { a.baseVolume = a.volume; });
+let master = 1;
+try { const v = localStorage.getItem(VOL_KEY); if (v !== null) master = vol01(v); } catch (e) {}
+function setVolume(v) {
+  master = vol01(v);
+  allAudio.forEach(a => { a.volume = a.baseVolume * master; a.muted = master === 0; });
+  $('#volPct').textContent = Math.round(master * 100) + '%';
+  $('#volIcon').textContent = master === 0 ? '🔇' : master < 0.5 ? '🔉' : '🔊';
+  try { localStorage.setItem(VOL_KEY, master); } catch (e) {}
+}
+$('#volume').value = Math.round(master * 100);
+$('#volume').oninput = e => setVolume(e.target.value / 100);
+setVolume(master);
 
 /* ---------- Timer (elapsed-time based, single instance) ---------- */
 function stopTimer() { clearInterval(timerId); timerId = null; tm = null; }
