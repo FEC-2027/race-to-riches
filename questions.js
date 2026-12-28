@@ -16,19 +16,19 @@ const questions = [
   // 5
   { question: "Which translation is wrong?", ja: "英語と日本語の訳の組み合わせが間違っているものはどれですか？", options: { blue: "金 — gold", yellow: "会う — meet", green: "木曜日 — Thursday", red: "買う — cow" }, correctAnswer: "red" },
   // 6  (2 answers)
-  { question: "Which TWO animals lay eggs?\n(ランナー2人で答えるとポイント2倍！)", ja: "卵を産む動物はどれでしょうか？", options: { blue: "Snake", yellow: "Dog", green: "Chicken", red: "Rabbit" }, correctAnswer: ["blue", "green"] },
-  // 7  (2 answers)
   { question: "Which TWO animals can fly?\n(ランナー2人で答えるとポイント2倍！)", ja: "飛べる動物はどれでしょうか", options: { blue: "Penguin", yellow: "Eagle", green: "Ostrich", red: "Crow" }, correctAnswer: ["yellow", "red"] },
+  // 7  (2 answers)
+  { question: "Which TWO animals lay eggs?\n(ランナー2人で答えるとポイント2倍！)", ja: "卵を産む動物はどれでしょうか？", options: { blue: "Snake", yellow: "Dog", green: "Chicken", red: "Rabbit" }, correctAnswer: ["blue", "green"] },
   // 8  (3 answers)
-  { question: "What does a plant need to grow?\n当てはまるものをすべて選びましょう。", ja: "", options: { blue: "Sunlight", yellow: "Air", green: "Chocolate", red: "Water" }, correctAnswer: ["blue", "yellow", "red"] },
+  { question: "What does a plant need to grow?\n当てはまるものをすべて選びましょう。", ja: "", options: { blue: "Sunlight", yellow: "Air", green: "Salt", red: "Water" }, correctAnswer: ["blue", "yellow", "red"] },
   // 9
   { question: "Which of these countries does NOT have four seasons\n(spring, summer, fall and winter)?", ja: "", options: { blue: "America", yellow: "the U.K.", green: "Japan", red: "Singapore" }, correctAnswer: "red" },
   // 10  (intro, introImage and revealImage need support in the main game code)
-  { intro: "This Japanese kanji is read 'taito', 'daito' or 'otodo'. Look carefully!", introImage: "assets/kanji-taito.png", question: "How many \"dragons\" were there in the kanji?", ja: "", options: { blue: "2", yellow: "3", green: "4", red: "5" }, correctAnswer: "yellow", revealImage: "assets/kanji-taito.png" },
+  { intro: "This Japanese kanji is read 'taito', 'daito' or 'otodo'. Look carefully!", introImage: "assets/kanji-taito.png", question: "How many \"dragons\" are there in the kanji?", ja: "", options: { blue: "two", yellow: "three", green: "four", red: "five" }, correctAnswer: "yellow", revealImage: "assets/kanji-taito.png" },
     // 11  (audio question: put q11.mp3 in the assets folder)
   { question: "Listen to the audio. What did you hear?", ja: "音声を聞いてください。何と聞こえましたか？", audio: "assets/q11.mp3", preview: 15, time: 25, options: { blue: "There are three cheese.", yellow: "There are three trees.", green: "There are free cheese.", red: "There are cheese fries." }, correctAnswer: "yellow" },
   // 12  (audio: put q12.mp3 in the assets folder)
-  { question: "数学問題です！音声をよく聞いてね！\n (Lion = ライオン)", ja: "", audio: "assets/q12.mp3", preview: 15, time: 30, options: { blue: "0", yellow: "5", green: "6", red: "11" }, correctAnswer: "blue" },
+  { question: "常識問題です！音声をよく聞いてね！\n (Lion = ライオン)", ja: "", audio: "assets/q12.mp3", preview: 15, time: 30, options: { blue: "0", yellow: "5", green: "6", red: "11" }, correctAnswer: "blue" },
   // 13
   { question: "(数学問題！)\nMr. Suzuki had 30 apples. He gave 15 apples to his friends. He ate 2 apples for breakfast. 10 apples turned bad (腐った), so he threw them away (捨てた). He got 7 apples from Ms. Endo.\nHow many apples does Mr. Suzuki have now?", ja: "", options: { blue: "He has 7 apples now.", yellow: "He has 14 apples now.", green: "He has 10 apples now.", red: "He has 3 apples now." }, correctAnswer: "green", time: 30 },
   // 14–19: sample questions from your original file
