@@ -26,13 +26,14 @@ function fitQ() { fitQ0(); fitJa(); requestAnimationFrame(fitJa); setTimeout(fit
 function fitJa() { // the Japanese line stays on ONE line: shrink it until it fits the question box width
   $$('.qja').forEach(e => { e.style.fontSize = ''; let fs = parseFloat(getComputedStyle(e).fontSize), n = 0; while (e.scrollWidth > e.clientWidth + 1 && fs > 4 && n++ < 80) { fs *= 0.95; e.style.fontSize = fs + 'px'; } });
 }
-function fitQ0() { // preview: make the question as LARGE as possible while still fitting its box
-  const q = $('#qbox'); q.style.fontSize = '';
-  if (phase !== 'preview' || !$('#game').classList.contains('active')) return;
+function fitQ0() { // every phase: preview = as LARGE as possible; answer/reveal = normal size. Then shrink until ALL the text is inside the box.
+  const q = $('#qbox'), box = q.firstElementChild; q.style.fontSize = '';
+  if (!box || !$('#game').classList.contains('active')) return;
   const vh = (window.visualViewport ? visualViewport.height : innerHeight) / 100;
-  let fs = Math.min(innerWidth * 0.11, vh * 22), n = 0; q.style.fontSize = fs + 'px';
-  const floor = Math.max(28, vh * 7); if (q.clientHeight < 60) return;
-  while (q.scrollHeight > q.clientHeight + 2 && fs > floor && n++ < 80) { fs *= 0.95; q.style.fontSize = fs + 'px'; }
+  let fs = phase === 'preview' ? Math.min(innerWidth * 0.11, vh * 22) : parseFloat(getComputedStyle(q).fontSize);
+  const over = () => { const c = getComputedStyle(q); return box.offsetHeight > q.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) + 1 || q.scrollWidth > q.clientWidth + 1; };
+  q.style.fontSize = fs + 'px';
+  for (let n = 0; over() && fs > 9 && n < 90; n++) { fs *= 0.95; q.style.fontSize = fs + 'px'; }
 }
 function refit() { setVh(); setBar(); fitQ(); requestAnimationFrame(fitQ); setTimeout(fitQ, 400); }
 setVh(); window.addEventListener('resize', refit); window.addEventListener('orientationchange', () => setTimeout(refit, 250));
@@ -83,11 +84,11 @@ const clips = {};
 questions.forEach(q => { if (q.audio && !clips[q.audio]) { const a = new Audio(q.audio); a.preload = 'auto'; a.volume = 1; clips[q.audio] = a; } });
 const clipNow = () => clips[((practice ? practiceQ : questions[S.q]) || {}).audio];
 function stopClips() { Object.values(clips).forEach(a => { a.pause(); try { a.currentTime = 0; } catch (e) {} }); }
-function playClip() { stopClips(); const a = clipNow(); if (!a || S.mute) return; const p = a.play(); if (p) p.catch(() => toast('Question audio could not play – check the file in assets/')); }
+function playClip() { stopClips(); const a = clipNow(); if (!a) return; a.volume = 1; a.muted = false; const p = a.play(); if (p) p.catch(() => toast('Question audio could not play – check the file in assets/')); }
 function stopMusic() { stopClips(); tracks.forEach(t => { t.pause(); try { t.currentTime = 0; } catch (e) {} }); }
 function playMusic() { stopMusic(); cur = pickTrack(); if (!cur) return; const p = cur.play(); if (p) p.catch(() => toast('Music could not play – check the audio files in assets/')); }
 function unlockAudio() { // called from the START click so iPad/Chrome allow playback later
-  [...tracks, ...Object.values(sfx), ...Object.values(clips), bgHome, bgPod].forEach(t => { t.muted = true; const p = t.play(); const done = () => { t.pause(); try { t.currentTime = 0; } catch (e) {} t.muted = master === 0; }; p ? p.then(done).catch(done) : done(); });
+  [...tracks, ...Object.values(sfx), bgHome, bgPod].forEach(t => { t.muted = true; const p = t.play(); const done = () => { t.pause(); try { t.currentTime = 0; } catch (e) {} t.muted = master === 0; }; p ? p.then(done).catch(done) : done(); });
 }
 
 /* ---------- Sound effects: gong (answer reveal), points (+ buttons), applause (podium) ---------- */
@@ -118,7 +119,7 @@ function stopSfx(names) { (names || Object.keys(sfx)).forEach(k => { const a = s
 
 /* ---------- Master volume: one slider for all music and sound effects ---------- */
 const VOL_KEY = 'rtr_volume'; // saved separately, so starting a new game keeps the volume
-const allAudio = [...tracks, ...Object.values(clips), ...Object.values(sfx), bgHome, bgPod];
+const allAudio = [...tracks, ...Object.values(sfx), bgHome, bgPod];
 allAudio.forEach(a => { a.baseVolume = a.volume; });
 let master = 1;
 try { const v = localStorage.getItem(VOL_KEY); if (v !== null) master = vol01(v); } catch (e) {}
@@ -138,7 +139,7 @@ function stopTimer() { clearInterval(timerId); timerId = null; tm = null; }
 function startPhase(name, secs) {
   stopTimer(); phase = name; tm = { name, endAt: performance.now() + secs * 1000, rem: secs * 1000, paused: false };
   $('#game').className = 'screen active p-' + name; renderQ(name); setBar(); fitQ(); requestAnimationFrame(fitQ); setTimeout(fitQ, 400);
-  setTimerText(secs); if (name !== 'answer') { stopMusic(); if (name === 'preview') playClip(); }
+  setTimerText(secs); if (name !== 'answer') stopMusic();
   else if (!clipNow()) playMusic(); // listening questions have a quiet countdown
   timerId = setInterval(tick, 100); updateBar();
 }
@@ -165,7 +166,7 @@ function beginQuestion(i, isPractice) { // isPractice = the warm-up round: same 
   const q = practice ? practiceQ : questions[i];
   $('#qnum').textContent = practice ? 'PRACTICE QUESTION' : `QUESTION ${i + 1} / ${N}`; 
   $$('.ans').forEach(a => { a.classList.remove('win', 'dim'); a.querySelector('.atext').textContent = q.options[a.dataset.c]; });
-  $('#scorepanel').innerHTML = ''; shown = []; startPhase('preview', S.pre);
+  $('#scorepanel').innerHTML = ''; shown = []; startPhase('preview', q.preview || S.pre);
 }
 function reveal() {
   stopTimer(); stopMusic(); stopSfx(); playSfx('gong'); phase = 'reveal'; $('#game').className = 'screen active p-reveal'; renderQ('reveal'); fitQ();
