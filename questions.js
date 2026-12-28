@@ -22,7 +22,7 @@ const questions = [
   // 9
   { question: "Which of these countries does NOT have four seasons\n(spring, summer, fall and winter)?", ja: "", options: { blue: "America", yellow: "the U.K.", green: "Japan", red: "Singapore" }, correctAnswer: "red" },
   // 10  (intro, introImage and revealImage need support in the main game code)
-  { intro: "This Japanese kanji is read 'taito', 'daito' or 'otodo'. Look carefully!", introImage: "assets/kanji-taito.png", question: "How many \"dragons\" were there in the kanji?", ja: "", options: { blue: "2", yellow: "3", green: "4", red: "5" }, correctAnswer: "yellow", revealImage: "assets/kanji-taito.png" },
+  { intro: "This Japanese kanji is read 'taito', 'daito' or 'otodo'. Look carefully!", introImage: "assets/kanji-taito.png", question: "How many \"dragons\" are there in the kanji?", ja: "", options: { blue: "2", yellow: "3", green: "4", red: "5" }, correctAnswer: "yellow", revealImage: "assets/kanji-taito.png" },
   // 11–20: sample questions from your original file
   { question: "Choose the plural of 'child'.", ja: "", options: { blue: "Childs", yellow: "Childes", green: "Children", red: "Childrens" }, correctAnswer: "green" },
   { question: "Which month comes after March?", ja: "", options: { blue: "May", yellow: "February", green: "June", red: "April" }, correctAnswer: "red" },
