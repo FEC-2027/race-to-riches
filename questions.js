@@ -25,9 +25,11 @@ const questions = [
   { intro: "This Japanese kanji is read 'taito', 'daito' or 'otodo'. Look carefully!", introImage: "assets/kanji-taito.png", question: "How many \"dragons\" were there in the kanji?", ja: "", options: { blue: "2", yellow: "3", green: "4", red: "5" }, correctAnswer: "yellow", revealImage: "assets/kanji-taito.png" },
     // 11  (audio question: put q11.mp3 in the assets folder)
   { question: "Listen to the audio. What did you hear?", ja: "音声を聞いてください。何と聞こえましたか？", audio: "assets/q11.mp3", options: { blue: "There are three cheese.", yellow: "There are three trees.", green: "There are free cheese.", red: "There are cheese fries." }, correctAnswer: "yellow" },
-  // 12–19: sample questions from your original file
-  { question: "Which month comes after March?", ja: "", options: { blue: "May", yellow: "February", green: "June", red: "April" }, correctAnswer: "red" },
-  { question: "'She is ___ than her sister.' (tall)", ja: "", options: { blue: "taller", yellow: "tallest", green: "more tall", red: "tallier" }, correctAnswer: "blue" },
+  // 12  (audio: put q12.mp3 in the assets folder)  TODO: set correctAnswer: "blue" (1), "yellow" (2), "green" (5) or "red" (8)
+  { question: "数学問題です！音声をよく聞いてね！\n (Lion = ライオン)", ja: "", audio: "assets/q12.mp3", options: { blue: "0", yellow: "5", green: "6", red: "11" }, correctAnswer: "blue" },
+  // 13
+  { question: "(数学問題！)\nMr. Suzuki had 30 apples. He gave 15 apples to his friends. He ate 2 apples for breakfast. 10 apples turned bad (腐った), so he threw them away (捨てた). He got 7 apples from Ms. Endo.\nHow many apples does Mr. Suzuki have now?", ja: "", options: { blue: "He has 7 apples now.", yellow: "He has 14 apples now.", green: "He has 10 apples now.", red: "He has 3 apples now." }, correctAnswer: "green", time: 25 },
+  // 14–19: sample questions from your original file
   { question: "Which jewel is clear and very hard?", ja: "", options: { blue: "Pearl", yellow: "Diamond", green: "Coal", red: "Pebble" }, correctAnswer: "yellow" },
   { question: "What is the opposite of 'rich'?", ja: "", options: { blue: "Happy", yellow: "Fast", green: "Poor", red: "Kind" }, correctAnswer: "green" },
   { question: "Which sentence is a question?", ja: "", options: { blue: "I like pizza.", yellow: "Close the door.", green: "What a nice day!", red: "Where do you live?" }, correctAnswer: "red" },
