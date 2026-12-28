@@ -131,7 +131,7 @@ setVolume(master);
 function stopTimer() { clearInterval(timerId); timerId = null; tm = null; }
 function startPhase(name, secs) {
   stopTimer(); phase = name; tm = { name, endAt: performance.now() + secs * 1000, rem: secs * 1000, paused: false };
-  $('#game').className = 'screen active p-' + name; setBar(); fitQ(); requestAnimationFrame(fitQ); setTimeout(fitQ, 400);
+  $('#game').className = 'screen active p-' + name; renderQ(name); setBar(); fitQ(); requestAnimationFrame(fitQ); setTimeout(fitQ, 400);
   setTimerText(secs); if (name === 'answer') playMusic(); else stopMusic();
   timerId = setInterval(tick, 100); updateBar();
 }
@@ -144,18 +144,26 @@ function tick() {
   if (n === 'preview') startPhase('answer', S.ans); else reveal();
 }
 /* ---------- Question flow ---------- */
+// Question box text for each phase. Optional per question: intro + introImage (shown BEFORE the countdown), revealImage (shown with the answer)
+function renderQ(name) {
+  const q = practice ? practiceQ : questions[S.q], first = name === 'preview' && !!q.intro;
+  const img = first ? q.introImage : name === 'reveal' ? q.revealImage : '';
+  const ja = first ? '' : q.ja;
+  $('#qbox').innerHTML = `<div class="qin"><div class="qen">${esc(first ? q.intro : q.question)}</div>${img ? `<img class="qimg" src="${esc(img)}" alt="">` : ''}${ja ? `<div class="qja">${esc(ja)}</div>` : ''}</div>`;
+  $$('.qimg').forEach(e => { e.onload = fitQ; e.onerror = () => toast('Picture not found – check the assets folder'); });
+}
 function beginQuestion(i, isPractice) { // isPractice = the warm-up round: same screens, but no points and it does not touch the saved question number
   stopTimer(); stopMusic(); stopSfx(); practice = !!(isPractice && practiceQ); if (practice) P = freshP(); else { S.q = i; save(); } undoStack = []; show('game');
   const q = practice ? practiceQ : questions[i];
-  $('#qnum').textContent = practice ? 'PRACTICE QUESTION' : `QUESTION ${i + 1} / ${N}`; $('#qbox').innerHTML = `<div class="qin"><div class="qen">${esc(q.question)}</div>${q.ja ? `<div class="qja">${esc(q.ja)}</div>` : ''}</div>`;
+  $('#qnum').textContent = practice ? 'PRACTICE QUESTION' : `QUESTION ${i + 1} / ${N}`; 
   $$('.ans').forEach(a => { a.classList.remove('win', 'dim'); a.querySelector('.atext').textContent = q.options[a.dataset.c]; });
   $('#scorepanel').innerHTML = ''; shown = []; startPhase('preview', S.pre);
 }
 function reveal() {
-  stopTimer(); stopMusic(); stopSfx(); playSfx('gong'); phase = 'reveal'; $('#game').className = 'screen active p-reveal'; fitQ();
-  const Q = practice ? practiceQ : questions[S.q], c = Q.correctAnswer;
-  $$('.ans').forEach(a => { a.classList.toggle('win', a.dataset.c === c); a.classList.toggle('dim', a.dataset.c !== c); });
-  $('#banner').textContent = `CORRECT ANSWER! ${c.toUpperCase()} – ${Q.options[c]}`;
+  stopTimer(); stopMusic(); stopSfx(); playSfx('gong'); phase = 'reveal'; $('#game').className = 'screen active p-reveal'; renderQ('reveal'); fitQ();
+  const Q = practice ? practiceQ : questions[S.q], right = [].concat(Q.correctAnswer); // one colour, or a list of colours
+  $$('.ans').forEach(a => { const ok = right.includes(a.dataset.c); a.classList.toggle('win', ok); a.classList.toggle('dim', !ok); });
+  $('#banner').textContent = `CORRECT ANSWER${right.length > 1 ? 'S' : ''}! ${right.map(c => `${c.toUpperCase()} – ${Q.options[c]}`).join('  +  ')}`;
   buildScore();
   updateBar();
 }
@@ -326,8 +334,8 @@ $('#btnPReplay').onclick = () => { clearTimeout(podTimer); podMode = 'auto'; aut
 $('#btnPMode').onclick = () => { clearTimeout(podTimer); podMode = podMode === 'auto' ? 'manual' : 'auto'; autoRun = podMode === 'auto'; S.podium = []; lastAdded = -1; if (autoRun) { playPodMusic(); podStart = performance.now(); } renderPodium(); };
 let endArm = 0; // two-click confirm (browser pop-up dialogs can be blocked)
 $('#bEnd').onclick = () => {
-  const b = $('#bEnd'); if (endArm) { clearTimeout(endArm); endArm = 0; b.textContent = 'END GAME → PODIUM'; openPodium(); return; }
-  b.textContent = 'CLICK AGAIN TO CONFIRM'; endArm = setTimeout(() => { endArm = 0; b.textContent = 'END GAME → PODIUM'; }, 3500);
+  const b = $('#bEnd'); if (endArm) { clearTimeout(endArm); endArm = 0; b.textContent = 'END THE GAME'; openPodium(); return; }
+  b.textContent = 'CLICK AGAIN TO CONFIRM'; endArm = setTimeout(() => { endArm = 0; b.textContent = 'END THE GAME'; }, 3500);
 };
 $('#btnPRestart').onclick = () => { if (confirm('Erase all scores and restart the game?')) { resetGame(); beginQuestion(0, true); } };
 $('#btnPHome').onclick = goHome;
