@@ -148,7 +148,7 @@ function tick() {
   const rem = Math.max(0, tm.endAt - performance.now()); setTimerText(Math.ceil(rem / 1000));
   if (rem > 0) return;
   const n = tm.name; stopTimer();             // stop first => no double transitions
-  if (n === 'preview') startPhase('answer', S.ans); else reveal();
+  if (n === 'preview') startPhase('answer', (practice ? practiceQ : questions[S.q]).time || S.ans); else reveal(); // time: optional longer/shorter countdown for one question
 }
 /* ---------- Question flow ---------- */
 // Question box text for each phase. Optional per question: intro + introImage (shown BEFORE the countdown), revealImage (shown with the answer)
