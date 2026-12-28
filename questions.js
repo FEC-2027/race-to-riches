@@ -14,17 +14,18 @@ const questions = [
   // 5
   { question: "Which translation is wrong?", ja: "英語と日本語の訳の組み合わせが間違っているものはどれですか？", options: { blue: "金 — gold", yellow: "会う — meet", green: "木曜日 — Thursday", red: "買う — cow" }, correctAnswer: "red" },
   // 6  (2 answers)
-  { question: "Which TWO animals lay eggs?\n(ランナー2人で答えるとポイント2倍！)", ja: "卵を産む動物はどれでしょうか？", options: { blue: "Snake", yellow: "Dog", green: "Chicken", red: "Rabbit" }, correctAnswer: ["blue", "green"] },
+  { question: "Which TWO animals lay eggs?\n(Send 2 runners to get double points!)", ja: "答えは2つ。ランナー2人で答えるとポイント2倍！", options: { blue: "Snake", yellow: "Dog", green: "Chicken", red: "Rabbit" }, correctAnswer: ["blue", "green"] },
   // 7  (2 answers)
-  { question: "Which TWO animals can fly?\n(ランナー2人で答えるとポイント2倍！)", options: { blue: "Penguin", yellow: "Eagle", green: "Ostrich", red: "Crow" }, correctAnswer: ["yellow", "red"] },
+  { question: "Which TWO animals can fly?\n(Send 2 runners to get double points!)", ja: "答えは2つ。ランナー2人で答えるとポイント2倍！", options: { blue: "Penguin", yellow: "Eagle", green: "Ostrich", red: "Crow" }, correctAnswer: ["yellow", "red"] },
   // 8  (3 answers)
-  { question: "What does a plant need to live?\n（当てはまるものをすべて選びましょう。）", ja: "植物が生きるために必要なものは何でしょうか？", options: { blue: "Sunlight", yellow: "Air", green: "Salt", red: "Water" }, correctAnswer: ["blue", "yellow", "red"] },
+  { question: "What does a plant need to grow?\nChoose ALL that apply.", ja: "", options: { blue: "Sunlight", yellow: "Air", green: "Chocolate", red: "Water" }, correctAnswer: ["blue", "yellow", "red"] },
   // 9
   { question: "Which of these countries does NOT have four seasons\n(spring, summer, fall and winter)?", ja: "", options: { blue: "America", yellow: "the U.K.", green: "Japan", red: "Singapore" }, correctAnswer: "red" },
   // 10  (intro, introImage and revealImage need support in the main game code)
-  { intro: "This Japanese kanji is read 'たいと', 'だいと' or 'おとど'.\n Look carefully!", introImage: "assets/kanji-taito.png", question: "How many \"dragons\" are there in the kanji?", ja: "", options: { blue: "2", yellow: "3", green: "4", red: "5" }, correctAnswer: "yellow", revealImage: "assets/kanji-taito.png" },
-  // 11–20: sample questions from your original file
-  { question: "Choose the plural of 'child'.", ja: "", options: { blue: "Childs", yellow: "Childes", green: "Children", red: "Childrens" }, correctAnswer: "green" },
+  { intro: "This Japanese kanji is read 'taito', 'daito' or 'otodo'. Look carefully!", introImage: "assets/kanji-taito.png", question: "How many \"dragons\" were there in the kanji?", ja: "", options: { blue: "2", yellow: "3", green: "4", red: "5" }, correctAnswer: "yellow", revealImage: "assets/kanji-taito.png" },
+    // 11  (audio question: put q11.mp3 in the assets folder)
+  { question: "Listen to the audio. What did you hear?", ja: "音声を聞いてください。何と聞こえましたか？", audio: "assets/q11.mp3", options: { blue: "There are three cheese.", yellow: "There are three trees.", green: "There are free cheese.", red: "There are cheese fries." }, correctAnswer: "yellow" },
+  // 12–19: sample questions from your original file
   { question: "Which month comes after March?", ja: "", options: { blue: "May", yellow: "February", green: "June", red: "April" }, correctAnswer: "red" },
   { question: "'She is ___ than her sister.' (tall)", ja: "", options: { blue: "taller", yellow: "tallest", green: "more tall", red: "tallier" }, correctAnswer: "blue" },
   { question: "Which jewel is clear and very hard?", ja: "", options: { blue: "Pearl", yellow: "Diamond", green: "Coal", red: "Pebble" }, correctAnswer: "yellow" },
@@ -33,7 +34,8 @@ const questions = [
   { question: "'There ___ two apples on the table.'", ja: "", options: { blue: "are", yellow: "is", green: "am", red: "be" }, correctAnswer: "blue" },
   { question: "Which word has the SAME sound as 'two'?", ja: "", options: { blue: "Tow", yellow: "Too", green: "Toe", red: "Tie" }, correctAnswer: "yellow" },
   { question: "What do we call money in coins and notes?", ja: "", options: { blue: "Weather", yellow: "Furniture", green: "Cash", red: "Fashion" }, correctAnswer: "green" },
-  { question: "Which is the correct spelling?", ja: "", options: { blue: "Recieve", yellow: "Receve", green: "Receeve", red: "Receive" }, correctAnswer: "red" }
+  // 20  (every answer is correct)
+  { question: "Did you enjoy Furano English Camp?", ja: "当てはまるものをすべて選びましょう。", options: { blue: "Yes!", yellow: "Of course!", green: "I enjoyed it very much!", red: "I want more!" }, correctAnswer: ["blue", "yellow", "green", "red"] }
 ];
 
 // RACE TO RICHES – PRACTICE QUESTION. Shown once, right after the homepage button, before Question 1.
@@ -51,7 +53,7 @@ const musicFiles = [
 
 // RACE TO RICHES – sound effects (put these files in the assets folder too).
 //   gong     : plays when the correct answer is revealed (Kahoot-style gong)
-//   points   : plays every time you click a +10 / +30 / +60 / +100 button
+//   points   : plays every time you click a +400 / +600 / +800 / +1000 button
 // (The podium music already contains the applause and cheers, so there is no separate applause file.)
 // If a file is missing, that sound is simply skipped (the game keeps working).
 const soundFiles = {
