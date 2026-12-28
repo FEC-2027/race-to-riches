@@ -14,11 +14,11 @@ const questions = [
   // 5
   { question: "Which translation is wrong?", ja: "英語と日本語の訳の組み合わせが間違っているものはどれですか？", options: { blue: "金 — gold", yellow: "会う — meet", green: "木曜日 — Thursday", red: "買う — cow" }, correctAnswer: "red" },
   // 6  (2 answers)
-  { question: "Which TWO animals lay eggs?\n(Send 2 runners to get double points!)", ja: "答えは2つ。ランナー2人で答えるとポイント2倍！", options: { blue: "Snake", yellow: "Dog", green: "Chicken", red: "Rabbit" }, correctAnswer: ["blue", "green"] },
+  { question: "Which TWO animals lay eggs?\n(ランナー2人で答えるとポイント2倍！)", ja: "卵を産む動物はどれでしょうか？", options: { blue: "Snake", yellow: "Dog", green: "Chicken", red: "Rabbit" }, correctAnswer: ["blue", "green"] },
   // 7  (2 answers)
-  { question: "Which TWO animals can fly?\n(Send 2 runners to get double points!)", ja: "答えは2つ。ランナー2人で答えるとポイント2倍！", options: { blue: "Penguin", yellow: "Eagle", green: "Ostrich", red: "Crow" }, correctAnswer: ["yellow", "red"] },
+  { question: "Which TWO animals can fly?\n(ランナー2人で答えるとポイント2倍！)", options: { blue: "Penguin", yellow: "Eagle", green: "Ostrich", red: "Crow" }, correctAnswer: ["yellow", "red"] },
   // 8  (3 answers)
-  { question: "What does a plant need to grow?\nChoose ALL that apply.", ja: "", options: { blue: "Sunlight", yellow: "Air", green: "Chocolate", red: "Water" }, correctAnswer: ["blue", "yellow", "red"] },
+  { question: "What does a plant need to live?\n（当てはまるものをすべて選びましょう。）", ja: "植物が生きるために必要なものは何でしょうか？", options: { blue: "Sunlight", yellow: "Air", green: "Salt", red: "Water" }, correctAnswer: ["blue", "yellow", "red"] },
   // 9
   { question: "Which of these countries does NOT have four seasons\n(spring, summer, fall and winter)?", ja: "", options: { blue: "America", yellow: "the U.K.", green: "Japan", red: "Singapore" }, correctAnswer: "red" },
   // 10  (intro, introImage and revealImage need support in the main game code)
