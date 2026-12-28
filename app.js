@@ -78,10 +78,16 @@ function pickTrack() { // shuffled "bag" so every track plays once before any re
   }
   return tracks[bag.shift()];
 }
-function stopMusic() { tracks.forEach(t => { t.pause(); try { t.currentTime = 0; } catch (e) {} }); }
+// Listening questions: any question with audio: "assets/....mp3" plays it (instead of the countdown music)
+const clips = {};
+questions.forEach(q => { if (q.audio && !clips[q.audio]) { const a = new Audio(q.audio); a.preload = 'auto'; a.volume = 1; clips[q.audio] = a; } });
+const clipNow = () => clips[((practice ? practiceQ : questions[S.q]) || {}).audio];
+function stopClips() { Object.values(clips).forEach(a => { a.pause(); try { a.currentTime = 0; } catch (e) {} }); }
+function playClip() { stopClips(); const a = clipNow(); if (!a || S.mute) return; const p = a.play(); if (p) p.catch(() => toast('Question audio could not play – check the file in assets/')); }
+function stopMusic() { stopClips(); tracks.forEach(t => { t.pause(); try { t.currentTime = 0; } catch (e) {} }); }
 function playMusic() { stopMusic(); cur = pickTrack(); if (!cur) return; const p = cur.play(); if (p) p.catch(() => toast('Music could not play – check the audio files in assets/')); }
 function unlockAudio() { // called from the START click so iPad/Chrome allow playback later
-  [...tracks, ...Object.values(sfx), bgHome, bgPod].forEach(t => { t.muted = true; const p = t.play(); const done = () => { t.pause(); try { t.currentTime = 0; } catch (e) {} t.muted = master === 0; }; p ? p.then(done).catch(done) : done(); });
+  [...tracks, ...Object.values(sfx), ...Object.values(clips), bgHome, bgPod].forEach(t => { t.muted = true; const p = t.play(); const done = () => { t.pause(); try { t.currentTime = 0; } catch (e) {} t.muted = master === 0; }; p ? p.then(done).catch(done) : done(); });
 }
 
 /* ---------- Sound effects: gong (answer reveal), points (+ buttons), applause (podium) ---------- */
@@ -112,7 +118,7 @@ function stopSfx(names) { (names || Object.keys(sfx)).forEach(k => { const a = s
 
 /* ---------- Master volume: one slider for all music and sound effects ---------- */
 const VOL_KEY = 'rtr_volume'; // saved separately, so starting a new game keeps the volume
-const allAudio = [...tracks, ...Object.values(sfx), bgHome, bgPod];
+const allAudio = [...tracks, ...Object.values(clips), ...Object.values(sfx), bgHome, bgPod];
 allAudio.forEach(a => { a.baseVolume = a.volume; });
 let master = 1;
 try { const v = localStorage.getItem(VOL_KEY); if (v !== null) master = vol01(v); } catch (e) {}
@@ -132,7 +138,8 @@ function stopTimer() { clearInterval(timerId); timerId = null; tm = null; }
 function startPhase(name, secs) {
   stopTimer(); phase = name; tm = { name, endAt: performance.now() + secs * 1000, rem: secs * 1000, paused: false };
   $('#game').className = 'screen active p-' + name; renderQ(name); setBar(); fitQ(); requestAnimationFrame(fitQ); setTimeout(fitQ, 400);
-  setTimerText(secs); if (name === 'answer') playMusic(); else stopMusic();
+  setTimerText(secs); if (name !== 'answer') { stopMusic(); if (name === 'preview') playClip(); }
+  else if (!clipNow()) playMusic(); // listening questions have a quiet countdown
   timerId = setInterval(tick, 100); updateBar();
 }
 function setTimerText(sec) { const t = $('#timer'); t.textContent = sec; t.classList.toggle('warn', phase === 'answer' && sec <= 5 && sec > 0); t.classList.toggle('zero', sec === 0); }
@@ -149,7 +156,8 @@ function renderQ(name) {
   const q = practice ? practiceQ : questions[S.q], first = name === 'preview' && !!q.intro;
   const img = first ? q.introImage : name === 'reveal' ? q.revealImage : '';
   const ja = first ? '' : q.ja;
-  $('#qbox').innerHTML = `<div class="qin"><div class="qen">${esc(first ? q.intro : q.question)}</div>${img ? `<img class="qimg" src="${esc(img)}" alt="">` : ''}${ja ? `<div class="qja">${esc(ja)}</div>` : ''}</div>`;
+  $('#qbox').innerHTML = `<div class="qin"><div class="qen">${esc(first ? q.intro : q.question)}</div>${img ? `<img class="qimg" src="${esc(img)}" alt="">` : ''}${ja ? `<div class="qja">${esc(ja)}</div>` : ''}${q.audio ? '<button type="button" class="replay">🔊 PLAY AUDIO</button>' : ''}</div>`;
+  $$('.replay').forEach(b => b.onclick = playClip);
   $$('.qimg').forEach(e => { e.onload = fitQ; e.onerror = () => toast('Picture not found – check the assets folder'); });
 }
 function beginQuestion(i, isPractice) { // isPractice = the warm-up round: same screens, but no points and it does not touch the saved question number
@@ -163,7 +171,7 @@ function reveal() {
   stopTimer(); stopMusic(); stopSfx(); playSfx('gong'); phase = 'reveal'; $('#game').className = 'screen active p-reveal'; renderQ('reveal'); fitQ();
   const Q = practice ? practiceQ : questions[S.q], right = [].concat(Q.correctAnswer); // one colour, or a list of colours
   $$('.ans').forEach(a => { const ok = right.includes(a.dataset.c); a.classList.toggle('win', ok); a.classList.toggle('dim', !ok); });
-  $('#banner').textContent = `CORRECT ANSWER${right.length > 1 ? 'S' : ''}! ${right.map(c => `${c.toUpperCase()} – ${Q.options[c]}`).join('  +  ')}`;
+  $('#banner').textContent = right.length === COLORS.length ? 'ALL ANSWERS ARE CORRECT!' : `CORRECT ANSWER${right.length > 1 ? 'S' : ''}! ${right.map(c => `${c.toUpperCase()} – ${Q.options[c]}`).join('  +  ')}`;
   buildScore();
   updateBar();
 }
