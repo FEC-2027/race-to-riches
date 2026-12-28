@@ -209,7 +209,7 @@ function prev() { if (practice) return; if (S.q > 0) { beginQuestion(S.q - 1); t
 function restartQuestion() {
   S.hist[S.q] = [0, 0, 0, 0]; S.seqs[S.q] = [{}, {}, {}, {}]; beginQuestion(S.q);
 }
-function updateBar() { $('#bNext').disabled = phase !== 'reveal'; $('#bSkip').disabled = phase === 'reveal'; $('#bNext').textContent = practice ? 'START QUESTION 1 ▶' : S.q >= N - 1 ? 'FINAL PODIUM ▶' : 'NEXT QUESTION ▶'; }
+function updateBar() { $('#bLast').disabled = !practice && S.q >= N - 1; $('#bNext').disabled = phase !== 'reveal'; $('#bSkip').disabled = phase === 'reveal'; $('#bNext').textContent = practice ? 'START QUESTION 1 ▶' : S.q >= N - 1 ? 'FINAL PODIUM ▶' : 'NEXT QUESTION ▶'; }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* ---------- Start / navigation ---------- */
@@ -332,6 +332,13 @@ $('#bFs').onclick = toggleFs; $('#bHome').onclick = goHome;
 $('#btnPUndo').onclick = undoPodium;
 $('#btnPReplay').onclick = () => { clearTimeout(podTimer); podMode = 'auto'; autoRun = true; S.podium = []; lastAdded = -1; playPodMusic(); podStart = performance.now(); renderPodium(); };
 $('#btnPMode').onclick = () => { clearTimeout(podTimer); podMode = podMode === 'auto' ? 'manual' : 'auto'; autoRun = podMode === 'auto'; S.podium = []; lastAdded = -1; if (autoRun) { playPodMusic(); podStart = performance.now(); } renderPodium(); };
+// Jump straight to the final question (running out of time). Two clicks to confirm; scores are kept.
+let lastArm = 0;
+$('#bLast').onclick = () => {
+  const b = $('#bLast'), label = 'GO TO LAST QUESTION';
+  if (lastArm) { clearTimeout(lastArm); lastArm = 0; b.textContent = label; beginQuestion(N - 1); return; }
+  b.textContent = 'CLICK AGAIN TO CONFIRM'; lastArm = setTimeout(() => { lastArm = 0; b.textContent = label; }, 3500);
+};
 let endArm = 0; // two-click confirm (browser pop-up dialogs can be blocked)
 $('#bEnd').onclick = () => {
   const b = $('#bEnd'); if (endArm) { clearTimeout(endArm); endArm = 0; b.textContent = 'END THE GAME'; openPodium(); return; }
