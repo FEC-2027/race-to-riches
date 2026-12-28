@@ -1,17 +1,29 @@
 // RACE TO RICHES – edit questions here. correctAnswer: "blue" | "yellow" | "green" | "red"
+//     If a question has more than one correct answer, use a list: ["blue", "yellow"]
 // ja: the Japanese translation, shown in ONE small line under the English question. Type it between the quotation marks.
 //     Leave it as "" (empty) to show no Japanese for that question.
 const questions = [
-  { question: "How do you say “これをどうぞ” in English?", ja: "何かを渡すときに 、「これをどうぞ」は英語で何と言いますか？", options: { blue: "Who are you?", yellow: "Here you are.", green: "How are you?", red: "Thank you." }, correctAnswer: "yellow" },
-  { question: "What day is it today?", ja: "今日は何曜日ですか？", options: { blue: "It's Friday.", yellow: "It's Wednesday.", green: "It's Monday.", red: "It's Sunday." }, correctAnswer: "blue" },
-  { question: "Which month is missing?\nJanuary · February · March · April · May · July \n August · September · October · November · December", ja: "抜けている月は何月ですか？", options: { blue: "4月", yellow: "6月", green: "8月", red: "10月" }, correctAnswer: "yellow" },
-  { question: "Which month is missing?\n9月 · 6月 · 3月 · 4月 · 2月 · 1月 \n 12月 · 8月 · 5月 · 11月 · 7月", ja: "抜けている月は何月ですか？", options: { blue: "June", yellow: "August", green: "October", red: "December" }, correctAnswer: "green" },
-  { question: "Which translation is wrong?", ja: "英語と日本語の訳の組み合わせが間違っているものはどれですか？", options: { blue: "金 — gold", yellow: "会う — meet ", green: "木曜日 — Thursday", red: "買う — cow" }, correctAnswer: "red" },
-  { question: "He is a ", ja: "", options: { blue: "Carrot", yellow: "Potato", green: "Onion", red: "Mango" }, correctAnswer: "red" },
-  { question: "'I ___ a student.' Fill in the blank.", ja: "", options: { blue: "am", yellow: "is", green: "are", red: "be" }, correctAnswer: "blue" },
-  { question: "What colour do you get from mixing blue and yellow?", ja: "", options: { blue: "Purple", yellow: "Orange", green: "Green", red: "Brown" }, correctAnswer: "green" },
-  { question: "Which word is a synonym of 'big'?", ja: "", options: { blue: "Tiny", yellow: "Huge", green: "Thin", red: "Short" }, correctAnswer: "yellow" },
-  { question: "What do you use to tell the time?", ja: "", options: { blue: "A watch", yellow: "A spoon", green: "A pillow", red: "A ticket" }, correctAnswer: "blue" },
+  // 1
+  { question: "'Selamat siang!' is a greeting in which country?", ja: "「スラマッ・シアン」は、どこの国のあいさつでしょう？", options: { blue: "Vietnam", yellow: "Indonesia", green: "Thailand", red: "the Philippines" }, correctAnswer: "yellow" },
+  // 2  (the correct answer depends on the day you play: "Saturday" is right only on a Friday)
+  { question: "What day is it tomorrow?", ja: "明日は何曜日ですか？", options: { blue: "It's Saturday.", yellow: "It's Sasaday.", green: "It's Thursday.", red: "It's Sunday." }, correctAnswer: "blue" },
+  // 3
+  { question: "Which month is missing?\nJanuary · February · March · April · May · July\nAugust · September · October · November · December", ja: "抜けている月は何月ですか？", options: { blue: "4月", yellow: "6月", green: "8月", red: "10月" }, correctAnswer: "yellow" },
+  // 4
+  { question: "Which month is missing?\n9月 · 6月 · 3月 · 4月 · 2月 · 1月\n12月 · 8月 · 5月 · 11月 · 7月", ja: "抜けている月は何月ですか？", options: { blue: "June", yellow: "August", green: "October", red: "December" }, correctAnswer: "green" },
+  // 5
+  { question: "Which translation is wrong?", ja: "英語と日本語の訳の組み合わせが間違っているものはどれですか？", options: { blue: "金 — gold", yellow: "会う — meet", green: "木曜日 — Thursday", red: "買う — cow" }, correctAnswer: "red" },
+  // 6  (2 answers)
+  { question: "Which TWO animals lay eggs?\n(Send 2 runners to get double points!)", ja: "答えは2つ。ランナー2人で答えるとポイント2倍！", options: { blue: "Snake", yellow: "Dog", green: "Chicken", red: "Rabbit" }, correctAnswer: ["blue", "green"] },
+  // 7  (2 answers)
+  { question: "Which TWO animals can fly?\n(Send 2 runners to get double points!)", ja: "答えは2つ。ランナー2人で答えるとポイント2倍！", options: { blue: "Penguin", yellow: "Eagle", green: "Ostrich", red: "Crow" }, correctAnswer: ["yellow", "red"] },
+  // 8  (3 answers)
+  { question: "What does a plant need to grow?\nChoose ALL that apply.", ja: "", options: { blue: "Sunlight", yellow: "Air", green: "Chocolate", red: "Water" }, correctAnswer: ["blue", "yellow", "red"] },
+  // 9
+  { question: "Which of these countries does NOT have four seasons\n(spring, summer, fall and winter)?", ja: "", options: { blue: "America", yellow: "the U.K.", green: "Japan", red: "Singapore" }, correctAnswer: "red" },
+  // 10  (intro, introImage and revealImage need support in the main game code)
+  { intro: "This Japanese kanji is read 'taito', 'daito' or 'otodo'. Look carefully!", introImage: "assets/kanji-taito.png", question: "How many \"dragons\" were there in the kanji?", ja: "", options: { blue: "2", yellow: "3", green: "4", red: "5" }, correctAnswer: "yellow", revealImage: "assets/kanji-taito.png" },
+  // 11–20: sample questions from your original file
   { question: "Choose the plural of 'child'.", ja: "", options: { blue: "Childs", yellow: "Childes", green: "Children", red: "Childrens" }, correctAnswer: "green" },
   { question: "Which month comes after March?", ja: "", options: { blue: "May", yellow: "February", green: "June", red: "April" }, correctAnswer: "red" },
   { question: "'She is ___ than her sister.' (tall)", ja: "", options: { blue: "taller", yellow: "tallest", green: "more tall", red: "tallier" }, correctAnswer: "blue" },
@@ -27,7 +39,7 @@ const questions = [
 // RACE TO RICHES – PRACTICE QUESTION. Shown once, right after the homepage button, before Question 1.
 // It is NOT counted: no points, not part of the 20 questions, and it never affects the podium.
 // To remove the practice round completely, delete this whole block (or the lines of the practiceQuestion).
-const practiceQuestion = { question: "Which is NOT an alphabet?", ja: "アルファベットではないのはどれ？", options: { blue: "H", yellow: "2", green: "O", red: "S" }, correctAnswer: "yellow" };
+const practiceQuestion = { question: "Which is NOT a letter of the alphabet?", ja: "アルファベットではないのはどれ？", options: { blue: "H", yellow: "2", green: "O", red: "S" }, correctAnswer: "yellow" };
 
 // RACE TO RICHES – answering (countdown) music. Put your 3 audio files in the assets folder and list them here.
 // One track is picked at random for each question (all 3 are used before any repeats).
