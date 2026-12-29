@@ -31,7 +31,7 @@ const questions = [
   // 11  (audio: put q12.mp3 in the assets folder)
   { question: "常識問題です！\n音声をよく聞いてね！\n (Lion = ライオン)", audio: "assets/q12.mp3", preview: 15, time: 30, options: { blue: "5", yellow: "6", green: "11", red: "0" }, correctAnswer: "red" },
   // 12
-  { question: "数学問題です！\nEmily had 50 stickers (シール). She gave her friend 10 stickers. Emily's teacher gave Emily 2 stickers, but Emily lost them.\nHow many stickers does Emily have now?", ja: "", options: { blue: "40 stickers", yellow: "36 stickers.", green: "50 stickers", red: "44 stickers" }, correctAnswer: "blue", preview: 30, time: 30 },
+  { question: "数学問題です！\nEmily had 50 stickers (シール). She gave 10 stickers to her friend. Emily's teacher gave her 2 stickers, but she lost them.\nHow many stickers does Emily have now?", ja: "", options: { blue: "40 stickers", yellow: "36 stickers", green: "50 stickers", red: "44 stickers" }, correctAnswer: "blue", preview: 30, time: 30 },
  // 13  (2 answers)
   { question: "Which TWO animals lay eggs?\n(ランナー2人で答えるとポイント2倍！)", ja: "卵を産む動物はどれでしょうか？", options: { blue: "Dog", yellow: "Snake", green: "Chicken", red: "Rabbit" }, correctAnswer: ["yellow", "green"] },
   // 14 
