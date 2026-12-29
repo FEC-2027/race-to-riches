@@ -155,9 +155,9 @@ function tick() {
 // Question box text for each phase. Optional per question: intro + introImage (shown BEFORE the countdown), revealImage (shown with the answer)
 function renderQ(name) {
   const q = practice ? practiceQ : questions[S.q], first = name === 'preview' && !!q.intro;
-  const img = first ? q.introImage : name === 'reveal' ? q.revealImage : '';
+  const img = q.image ? q.image : q.slides ? q.slides[slideAt] : first ? q.introImage : name === 'reveal' ? q.revealImage : '';
   const ja = first ? '' : q.ja;
-  $('#qbox').innerHTML = `<div class="qin"><div class="qen">${esc(first ? q.intro : q.question)}</div>${img ? `<img class="qimg" src="${esc(img)}" alt="">` : ''}${ja ? `<div class="qja">${esc(ja)}</div>` : ''}${audioButtons(q, name)}</div>`;
+  $('#qbox').innerHTML = `<div class="qin${q.image ? ' withpic' : ''}"><div class="qen">${esc(first ? q.intro : q.question)}</div>${img ? `<img class="qimg${q.slides ? ' qslide' : ''}" src="${esc(img)}" alt="">` : ''}${ja ? `<div class="qja">${esc(ja)}</div>` : ''}${audioButtons(q, name)}</div>`;
   $$('.replay').forEach(b => b.onclick = () => playClip(b.dataset.src));
   $$('.qimg').forEach(e => { e.onload = fitQ; e.onerror = () => toast('Picture not found – check the assets folder'); });
 }
@@ -167,12 +167,19 @@ function audioButtons(q, name) { // the slow version (revealAudio) is offered on
   const two = name === 'reveal' && q.revealAudio;
   return `<div class="replays">${two ? btn(q.audio, 'NORMAL') + btn(q.revealAudio, 'SLOW') : btn(q.audio, 'PLAY AUDIO')}</div>`;
 }
+// Slideshow (questions with slides: [...]): next picture every 2 seconds, looping until another question starts
+let slideTimer = 0, slideAt = 0;
+const preloaded = questions.flatMap(q => q.slides || []).map(src => { const im = new Image(); im.src = src; return im; });
+function startSlides(q) {
+  clearInterval(slideTimer); slideAt = 0;
+  if (q.slides) slideTimer = setInterval(() => { slideAt = (slideAt + 1) % q.slides.length; const e = $('.qslide'); if (e) e.src = q.slides[slideAt]; }, 2000);
+}
 function beginQuestion(i, isPractice) { // isPractice = the warm-up round: same screens, but no points and it does not touch the saved question number
   stopTimer(); stopMusic(); stopSfx(); practice = !!(isPractice && practiceQ); if (practice) P = freshP(); else { S.q = i; save(); } undoStack = []; show('game');
   const q = practice ? practiceQ : questions[i];
   $('#qnum').textContent = practice ? 'PRACTICE QUESTION' : `QUESTION ${i + 1} / ${N}`; 
   $$('.ans').forEach(a => { a.classList.remove('win', 'dim'); a.querySelector('.atext').textContent = q.options[a.dataset.c]; });
-  $('#scorepanel').innerHTML = ''; shown = []; startPhase('preview', q.preview || S.pre);
+  $('#scorepanel').innerHTML = ''; shown = []; startSlides(q); startPhase('preview', q.preview || S.pre);
 }
 function reveal() {
   stopTimer(); stopMusic(); stopSfx(); playSfx('gong'); phase = 'reveal'; $('#game').className = 'screen active p-reveal'; renderQ('reveal'); fitQ();
