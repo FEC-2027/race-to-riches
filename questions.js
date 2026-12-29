@@ -6,11 +6,12 @@
 //     audio: "assets/name.mp3" (adds a PLAY AUDIO button; no countdown music).
 //     revealAudio: "assets/name.mp3" (a second, slow version: its button appears on the answer reveal).
 //     slides: ["assets/a.png", "assets/b.png"] (pictures that change every 2 seconds until the next question).
+//     image: "assets/name.png" (one picture shown beside the question the whole time, e.g. a map).
 const questions = [
   // 1
   { question: "'Selamat siang!' is a greeting in which country?", ja: "「スラマッ・シアン」は、どこの国のあいさつでしょう？", options: { blue: "Vietnam", yellow: "Thailand", green: "Indonesia", red: "the Philippines" }, correctAnswer: "green" },
-  // 2  (the correct answer depends on the day you play: "Saturday" is right only on a Friday)
-  { question: "Go straight for 1 block. Turn right.\n Go straight for 1 block. Turn Left.\n Go straight for 2 blocks.\n You can see it on your right. ",  options: { blue: "It's a castle.", yellow: "It's a shrine.", green: "It's a restaurant.", red: "It's a cake shop." }, correctAnswer: "blue" },
+  // 2  (directions: put map.jfif in the assets folder)
+  { question: "Go straight for 1 block. Turn right.\nGo straight for 1 block. Turn left.\nGo straight for 2 blocks.\nYou can see it on your right.", image: "assets/map.jfif", options: { blue: "It's a castle.", yellow: "It's a shrine.", green: "It's a restaurant.", red: "It's a cake shop." }, correctAnswer: "blue" },
   // 3
   { question: "Which month is missing?\nJanuary · February · March · April · May · July\nAugust · September · October · November · December", ja: "抜けている月は何月ですか？", options: { blue: "4月", yellow: "8月", green: "10月", red: "6月" }, correctAnswer: "red" },
   // 4
