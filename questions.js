@@ -29,9 +29,9 @@ const questions = [
     // 11  (audio question: put q11.mp3 in the assets folder)
   { question: "Listen to the audio. What did you hear?", ja: "音声を聞いてください。何と聞こえましたか？", audio: "assets/q11.mp3", revealAudio: "assets/q11slow.mp3", preview: 15, time: 25, options: { blue: "I have a nice spa.", yellow: "I have a nice bath.", green: "I have a nice bag.", red: "I have an ice bar." }, correctAnswer: "yellow" },
   // 12  (audio: put q12.mp3 in the assets folder)
-  { question: "常識問題です！音声をよく聞いてね！\n (Lion = ライオン)", ja: "", audio: "assets/q12.mp3", preview: 15, time: 30, options: { blue: "0", yellow: "5", green: "6", red: "11" }, correctAnswer: "blue" },
+  { question: "常識問題です！\n音声をよく聞いてね！\n (Lion = ライオン)", ja: "", audio: "assets/q12.mp3", preview: 15, time: 30, options: { blue: "0", yellow: "5", green: "6", red: "11" }, correctAnswer: "blue" },
   // 13
-  { question: "(数学問題！)\nMr. Suzuki had 30 apples. He gave 15 apples to his friends. He ate 2 apples for breakfast. 10 apples turned bad (腐った), so he threw them away (捨てた). He got 7 apples from Ms. Endo.\nHow many apples does Mr. Suzuki have now?", ja: "", options: { blue: "He has 7 apples now.", yellow: "He has 14 apples now.", green: "He has 10 apples now.", red: "He has 3 apples now." }, correctAnswer: "green", preview: 30, time: 30 },
+  { question: "数学問題です！\nMr. Suzuki had 30 apples. He gave 15 apples to his friends. He ate 2 apples for breakfast. 10 apples turned bad (腐った), so he threw them away (捨てた). He got 7 apples from Ms. Endo.\nHow many apples does Mr. Suzuki have now?", ja: "", options: { blue: "He has 7 apples now.", yellow: "He has 14 apples now.", green: "He has 10 apples now.", red: "He has 3 apples now." }, correctAnswer: "green", preview: 30, time: 30 },
   // 14–19: sample questions from your original file
   { question: "Which jewel is clear and very hard?", ja: "", options: { blue: "Pearl", yellow: "Diamond", green: "Coal", red: "Pebble" }, correctAnswer: "yellow" },
   { question: "What is the opposite of 'rich'?", ja: "", options: { blue: "Happy", yellow: "Fast", green: "Poor", red: "Kind" }, correctAnswer: "green" },
