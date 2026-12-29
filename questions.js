@@ -4,6 +4,7 @@
 //     Leave it as "" (empty) to show no Japanese for that question.
 // Optional for one question: preview: 15 (seconds before the answers appear), time: 30 (countdown seconds),
 //     audio: "assets/name.mp3" (adds a PLAY AUDIO button; no countdown music).
+//     revealAudio: "assets/name.mp3" (a second, slow version: its button appears on the answer reveal).
 const questions = [
   // 1
   { question: "'Selamat siang!' is a greeting in which country?", ja: "「スラマッ・シアン」は、どこの国のあいさつでしょう？", options: { blue: "Vietnam", yellow: "Indonesia", green: "Thailand", red: "the Philippines" }, correctAnswer: "yellow" },
@@ -26,7 +27,7 @@ const questions = [
   // 10  (intro, introImage and revealImage need support in the main game code)
   { intro: "This Japanese kanji is read 'taito', 'daito' or 'otodo'. Look carefully!", introImage: "assets/kanji-taito.png", question: "How many \"dragons\" are there in the kanji?", ja: "", options: { blue: "two", yellow: "three", green: "four", red: "five" }, correctAnswer: "yellow", revealImage: "assets/kanji-taito.png" },
     // 11  (audio question: put q11.mp3 in the assets folder)
-  { question: "Listen to the audio. What did you hear?", ja: "音声を聞いてください。何と聞こえましたか？", audio: "assets/q11.mp3", preview: 15, time: 25, options: { blue: "I have a nice spa.", yellow: "I have a nice bath.", green: "I have a nice bag.", red: "I have a nice spa." }, correctAnswer: "yellow" },
+  { question: "Listen to the audio. What did you hear?", ja: "音声を聞いてください。何と聞こえましたか？", audio: "assets/q11.mp3", revealAudio: "assets/q11slow.mp3", preview: 15, time: 25, options: { blue: "I have a nice spa.", yellow: "I have a nice bath.", green: "I have a nice bag.", red: "I have a nice spa." }, correctAnswer: "yellow" },
   // 12  (audio: put q12.mp3 in the assets folder)
   { question: "常識問題です！音声をよく聞いてね！\n (Lion = ライオン)", ja: "", audio: "assets/q12.mp3", preview: 15, time: 30, options: { blue: "0", yellow: "5", green: "6", red: "11" }, correctAnswer: "blue" },
   // 13
