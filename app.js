@@ -81,10 +81,10 @@ function pickTrack() { // shuffled "bag" so every track plays once before any re
 }
 // Listening questions: any question with audio: "assets/....mp3" plays it (instead of the countdown music)
 const clips = {};
-questions.forEach(q => { if (q.audio && !clips[q.audio]) { const a = new Audio(q.audio); a.preload = 'auto'; a.volume = 1; clips[q.audio] = a; } });
+questions.forEach(q => [q.audio, q.revealAudio].forEach(src => { if (src && !clips[src]) { const a = new Audio(src); a.preload = 'auto'; a.volume = 1; clips[src] = a; } }));
 const clipNow = () => clips[((practice ? practiceQ : questions[S.q]) || {}).audio];
 function stopClips() { Object.values(clips).forEach(a => { a.pause(); try { a.currentTime = 0; } catch (e) {} }); }
-function playClip() { stopClips(); const a = clipNow(); if (!a) return; a.volume = 1; a.muted = false; const p = a.play(); if (p) p.catch(() => toast('Question audio could not play – check the file in assets/')); }
+function playClip(src) { stopClips(); const a = clips[src]; if (!a) return; a.volume = 1; a.muted = false; const p = a.play(); if (p) p.catch(() => toast('Question audio could not play – check the file in assets/')); }
 function stopMusic() { stopClips(); tracks.forEach(t => { t.pause(); try { t.currentTime = 0; } catch (e) {} }); }
 function playMusic() { stopMusic(); cur = pickTrack(); if (!cur) return; const p = cur.play(); if (p) p.catch(() => toast('Music could not play – check the audio files in assets/')); }
 function unlockAudio() { // called from the START click so iPad/Chrome allow playback later
@@ -157,9 +157,15 @@ function renderQ(name) {
   const q = practice ? practiceQ : questions[S.q], first = name === 'preview' && !!q.intro;
   const img = first ? q.introImage : name === 'reveal' ? q.revealImage : '';
   const ja = first ? '' : q.ja;
-  $('#qbox').innerHTML = `<div class="qin"><div class="qen">${esc(first ? q.intro : q.question)}</div>${img ? `<img class="qimg" src="${esc(img)}" alt="">` : ''}${ja ? `<div class="qja">${esc(ja)}</div>` : ''}${q.audio ? '<button type="button" class="replay">🔊 PLAY AUDIO</button>' : ''}</div>`;
-  $$('.replay').forEach(b => b.onclick = playClip);
+  $('#qbox').innerHTML = `<div class="qin"><div class="qen">${esc(first ? q.intro : q.question)}</div>${img ? `<img class="qimg" src="${esc(img)}" alt="">` : ''}${ja ? `<div class="qja">${esc(ja)}</div>` : ''}${audioButtons(q, name)}</div>`;
+  $$('.replay').forEach(b => b.onclick = () => playClip(b.dataset.src));
   $$('.qimg').forEach(e => { e.onload = fitQ; e.onerror = () => toast('Picture not found – check the assets folder'); });
+}
+function audioButtons(q, name) { // the slow version (revealAudio) is offered only on the answer reveal
+  if (!q.audio) return '';
+  const btn = (src, label) => `<button type="button" class="replay" data-src="${esc(src)}">🔊 ${label}</button>`;
+  const two = name === 'reveal' && q.revealAudio;
+  return `<div class="replays">${two ? btn(q.audio, 'NORMAL') + btn(q.revealAudio, 'SLOW') : btn(q.audio, 'PLAY AUDIO')}</div>`;
 }
 function beginQuestion(i, isPractice) { // isPractice = the warm-up round: same screens, but no points and it does not touch the saved question number
   stopTimer(); stopMusic(); stopSfx(); practice = !!(isPractice && practiceQ); if (practice) P = freshP(); else { S.q = i; save(); } undoStack = []; show('game');
