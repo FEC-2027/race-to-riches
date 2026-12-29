@@ -11,21 +11,21 @@ const questions = [
   // 1
   { question: "'Selamat siang!' is a greeting in which country?", ja: "「スラマッ・シアン」は、どこの国のあいさつでしょう？", options: { blue: "Vietnam", yellow: "Thailand", green: "Indonesia", red: "the Philippines" }, correctAnswer: "green" },
   // 2  (directions: put map.jfif in the assets folder)
-  { question: "Go straight for 1 block. Turn right.\nGo straight for 1 block. Turn left.\nGo straight for 2 blocks.\nYou can see it on your right.", image: "assets/map.jfif", options: { blue: "It's a castle.", yellow: "It's a shrine.", green: "It's a restaurant.", red: "It's a cake shop." }, correctAnswer: "blue" },
+  { question: "Go straight for 1 block. Turn right.\nGo straight for 1 block. Turn left.\nGo straight for 2 blocks.\nYou can see it on your right.", image: "assets/map.jfif", preview: 20, options: { blue: "It's a castle.", yellow: "It's a shrine.", green: "It's a restaurant.", red: "It's a cake shop." }, correctAnswer: "blue" },
   // 3
-  { question: "Which month is missing?\nJanuary · February · March · April · May · July ·August · September · October · November · December", ja: "抜けている月は何月ですか？", options: { blue: "4月", yellow: "8月", green: "10月", red: "6月" }, correctAnswer: "red" },
+  { question: "Which month is missing?\nJanuary · February · March · April · May · July · August · September · October · November · December", ja: "抜けている月は何月ですか？", options: { blue: "4月", yellow: "8月", green: "10月", red: "6月" }, correctAnswer: "red" },
   // 4
-  { question: "Which month is missing?\n9月 · 6月 · 3月 · 4月 · 2月 · 1月 ·12月 · 8月 · 5月 · 11月 · 7月", ja: "抜けている月は何月ですか？", options: { blue: "June", yellow: "October", green: "August", red: "December" }, correctAnswer: "yellow" },
+  { question: "Which month is missing?\n9月 · 6月 · 3月 · 4月 · 2月 · 1月 · 12月 · 8月 · 5月 · 11月 · 7月", ja: "抜けている月は何月ですか？", options: { blue: "June", yellow: "October", green: "August", red: "December" }, correctAnswer: "yellow" },
   // 5
   { question: "Which translation is wrong?", ja: "英語と日本語の訳の組み合わせが間違っているものはどれですか？", options: { blue: "会う — meet", yellow: "木曜日 — Thursday", green: "金 — king", red: "買う — buy" }, correctAnswer: "green" },
   // 6  (2 answers)
-  { question: "Which TWO animals can fly?\n(ランナー2人で答えるとポイント2倍！)", ja: "飛べる動物はどれでしょうか", options: { blue: "Eagle", yellow: "Penguin", green: "Ostrich", red: "Crow" }, correctAnswer: ["blue", "red"] },
+  { question: "Which TWO animals can fly?\n(ランナー2人で答えるとポイント2倍！)", ja: "飛べる動物はどれでしょうか?", options: { blue: "Eagle", yellow: "Penguin", green: "Ostrich", red: "Crow" }, correctAnswer: ["blue", "red"] },
   // 7  (3 answers)
-  { question: "What does a plant need to grow?\n当てはまるものをすべて選びましょう。", ja: "", options: { blue: "Sunlight", yellow: "Salt", green: "Air", red: "Water" }, correctAnswer: ["blue", "green", "red"] },
+  { question: "What does a plant need to live and grow?\n(当てはまるものをすべて選びましょう。)", ja: "植物が生きるために必要なものは何ですか？", options: { blue: "Sunlight", yellow: "Salt", green: "Air", red: "Water" }, correctAnswer: ["blue", "green", "red"] },
   // 8
   { question: "Which of these countries does NOT have four seasons\n(spring, summer, fall and winter)?", ja: "", options: { blue: "Singapore", yellow: "America", green: "the U.K.", red: "Japan" }, correctAnswer: "blue" },
   // 9  (intro, introImage and revealImage need support in the main game code)
-  { intro: "This Japanese kanji is read 'taito', 'daito' or 'otodo'. Look carefully!", introImage: "assets/kanji-taito.png", question: "How many \"dragons\" are there in the kanji?", ja: "", options: { blue: "two", yellow: "four", green: "three", red: "five" }, correctAnswer: "green", revealImage: "assets/kanji-taito.png" },
+  { intro: "This is "レモン” in Japanese kanji. LOOK CAREFULLY!", introImage: "assets/kanji.png", question: "What is <u>under</u> "心"?", ja: "", options: { blue: "木", yellow: "宀部 (うかんむり)", green: "皿", red: "丁" }, correctAnswer: "green", revealImage: "assets/kanji-taito.png" },
     // 10  (audio question: put q11.mp3 in the assets folder)
   { question: "Listen to the audio. What did you hear?", ja: "音声を聞いてください。何と聞こえましたか？", audio: "assets/q11.mp3", revealAudio: "assets/q11slow.mp3", preview: 15, time: 25, options: { blue: "I have a nice spa.", yellow: "I have a nice bath.", green: "I have a nice bag.", red: "I have an ice bar." }, correctAnswer: "yellow" },
   // 11  (audio: put q12.mp3 in the assets folder)
