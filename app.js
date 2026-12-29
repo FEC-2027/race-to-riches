@@ -157,7 +157,7 @@ function renderQ(name) {
   const q = practice ? practiceQ : questions[S.q], first = name === 'preview' && !!q.intro;
   const img = q.image ? q.image : q.slides ? q.slides[slideAt] : first ? q.introImage : name === 'reveal' ? q.revealImage : '';
   const ja = first ? '' : q.ja;
-  $('#qbox').innerHTML = `<div class="qin${q.image ? ' withpic' : ''}"><div class="qen">${esc(first ? q.intro : q.question)}</div>${img ? `<img class="qimg${q.slides ? ' qslide' : ''}" src="${esc(img)}" alt="">` : ''}${ja ? `<div class="qja">${esc(ja)}</div>` : ''}${audioButtons(q, name)}</div>`;
+  $('#qbox').innerHTML = `<div class="qin${q.image ? ' withpic' : ''}"><div class="qen">${esc(first ? q.intro : q.question).replace(/&lt;(\/?)u&gt;/g, '<$1u>')}</div>${img ? `<img class="qimg${q.slides ? ' qslide' : ''}" src="${esc(img)}" alt="">` : ''}${ja ? `<div class="qja">${esc(ja)}</div>` : ''}${audioButtons(q, name)}</div>`;
   $$('.replay').forEach(b => b.onclick = () => playClip(b.dataset.src));
   $$('.qimg').forEach(e => { e.onload = fitQ; e.onerror = () => toast('Picture not found – check the assets folder'); });
 }
