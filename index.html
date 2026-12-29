@@ -31,6 +31,20 @@
 /* leave room for the countdown circle so it never covers the question */
 #game.p-answer #qbox{width:min(80vw,calc(100vw - 2 * (var(--vh) * 14 + 3vw)))}
 @media (max-aspect-ratio:1/1),(max-width:820px){#game.p-answer #qbox{width:calc(100vw - 2 * (var(--vh) * 11 + 3vw));padding-left:2vw;padding-right:2vw}}
+/* Slideshow pictures: same frame size for every picture, so the layout does not jump */
+#game .qslide{width:min(100%,calc(var(--vh)*70));height:calc(var(--vh)*42)}
+#game.p-answer .qslide,#game.p-reveal .qslide{height:calc(var(--vh)*17);width:min(100%,calc(var(--vh)*30))}
+/* Map question: picture on the right of the text (below it on an upright screen) */
+#game .qin.withpic{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0 2vw}
+.withpic .qen{grid-column:1;grid-row:1}
+.withpic .qimg{grid-column:2;grid-row:1;width:100%;height:calc(var(--vh)*50);margin:0}
+#game.p-answer .withpic .qimg,#game.p-reveal .withpic .qimg{height:calc(var(--vh)*34)}
+#game.p-answer #qbox:has(.withpic),#game.p-reveal #qbox:has(.withpic){max-height:calc(var(--vh)*42)}
+@media (max-aspect-ratio:1/1){
+ #game .qin.withpic{grid-template-columns:1fr}
+ .withpic .qimg{grid-column:1;grid-row:2;height:calc(var(--vh)*34)}
+ #game.p-answer .withpic .qimg,#game.p-reveal .withpic .qimg{height:calc(var(--vh)*26)}
+}
 </style>
 </head>
 <body>
