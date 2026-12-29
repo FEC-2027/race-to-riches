@@ -5,35 +5,36 @@
 // Optional for one question: preview: 15 (seconds before the answers appear), time: 30 (countdown seconds),
 //     audio: "assets/name.mp3" (adds a PLAY AUDIO button; no countdown music).
 //     revealAudio: "assets/name.mp3" (a second, slow version: its button appears on the answer reveal).
+//     slides: ["assets/a.png", "assets/b.png"] (pictures that change every 2 seconds until the next question).
 const questions = [
   // 1
-  { question: "'Selamat siang!' is a greeting in which country?", ja: "「スラマッ・シアン」は、どこの国のあいさつでしょう？", options: { blue: "Vietnam", yellow: "Indonesia", green: "Thailand", red: "the Philippines" }, correctAnswer: "yellow" },
+  { question: "'Selamat siang!' is a greeting in which country?", ja: "「スラマッ・シアン」は、どこの国のあいさつでしょう？", options: { blue: "Vietnam", yellow: "Thailand", green: "Indonesia", red: "the Philippines" }, correctAnswer: "green" },
   // 2  (the correct answer depends on the day you play: "Saturday" is right only on a Friday)
-  { question: "What day is it tomorrow?", ja: "明日は何曜日ですか？", options: { blue: "It's Saturday.", yellow: "It's Sasaday.", green: "It's Thursday.", red: "It's Sunday." }, correctAnswer: "blue" },
+  { question: "Go straight for 1 block. Turn right.\n Go straight for 1 block. Turn Left.\n Go straight for 2 blocks.\n You can see it on your right. ",  options: { blue: "It's a castle.", yellow: "It's a shrine.", green: "It's a restaurant.", red: "It's a cake shop." }, correctAnswer: "blue" },
   // 3
-  { question: "Which month is missing?\nJanuary · February · March · April · May · July\nAugust · September · October · November · December", ja: "抜けている月は何月ですか？", options: { blue: "4月", yellow: "6月", green: "8月", red: "10月" }, correctAnswer: "yellow" },
+  { question: "Which month is missing?\nJanuary · February · March · April · May · July\nAugust · September · October · November · December", ja: "抜けている月は何月ですか？", options: { blue: "4月", yellow: "8月", green: "10月", red: "6月" }, correctAnswer: "red" },
   // 4
-  { question: "Which month is missing?\n9月 · 6月 · 3月 · 4月 · 2月 · 1月\n12月 · 8月 · 5月 · 11月 · 7月", ja: "抜けている月は何月ですか？", options: { blue: "June", yellow: "August", green: "October", red: "December" }, correctAnswer: "green" },
+  { question: "Which month is missing?\n9月 · 6月 · 3月 · 4月 · 2月 · 1月\n12月 · 8月 · 5月 · 11月 · 7月", ja: "抜けている月は何月ですか？", options: { blue: "June", yellow: "October", green: "August", red: "December" }, correctAnswer: "yellow" },
   // 5
-  { question: "Which translation is wrong?", ja: "英語と日本語の訳の組み合わせが間違っているものはどれですか？", options: { blue: "金 — king", yellow: "会う — meet", green: "木曜日 — Thursday", red: "買う — buy" }, correctAnswer: "red" },
+  { question: "Which translation is wrong?", ja: "英語と日本語の訳の組み合わせが間違っているものはどれですか？", options: { blue: "会う — meet", yellow: "木曜日 — Thursday", green: "金 — king", red: "買う — buy" }, correctAnswer: "green" },
   // 6  (2 answers)
-  { question: "Which TWO animals can fly?\n(ランナー2人で答えるとポイント2倍！)", ja: "飛べる動物はどれでしょうか", options: { blue: "Penguin", yellow: "Eagle", green: "Ostrich", red: "Crow" }, correctAnswer: ["yellow", "red"] },
+  { question: "Which TWO animals can fly?\n(ランナー2人で答えるとポイント2倍！)", ja: "飛べる動物はどれでしょうか", options: { blue: "Eagle", yellow: "Penguin", green: "Ostrich", red: "Crow" }, correctAnswer: ["blue", "red"] },
   // 7  (3 answers)
-  { question: "What does a plant need to grow?\n当てはまるものをすべて選びましょう。", ja: "", options: { blue: "Sunlight", yellow: "Air", green: "Salt", red: "Water" }, correctAnswer: ["blue", "yellow", "red"] },
+  { question: "What does a plant need to grow?\n当てはまるものをすべて選びましょう。", ja: "", options: { blue: "Sunlight", yellow: "Salt", green: "Air", red: "Water" }, correctAnswer: ["blue", "green", "red"] },
   // 8
-  { question: "Which of these countries does NOT have four seasons\n(spring, summer, fall and winter)?", ja: "", options: { blue: "America", yellow: "the U.K.", green: "Japan", red: "Singapore" }, correctAnswer: "red" },
+  { question: "Which of these countries does NOT have four seasons\n(spring, summer, fall and winter)?", ja: "", options: { blue: "Singapore", yellow: "America", green: "the U.K.", red: "Japan" }, correctAnswer: "blue" },
   // 9  (intro, introImage and revealImage need support in the main game code)
-  { intro: "This Japanese kanji is read 'taito', 'daito' or 'otodo'. Look carefully!", introImage: "assets/kanji-taito.png", question: "How many \"dragons\" are there in the kanji?", ja: "", options: { blue: "two", yellow: "three", green: "four", red: "five" }, correctAnswer: "yellow", revealImage: "assets/kanji-taito.png" },
+  { intro: "This Japanese kanji is read 'taito', 'daito' or 'otodo'. Look carefully!", introImage: "assets/kanji-taito.png", question: "How many \"dragons\" are there in the kanji?", ja: "", options: { blue: "two", yellow: "four", green: "three", red: "five" }, correctAnswer: "green", revealImage: "assets/kanji-taito.png" },
     // 10  (audio question: put q11.mp3 in the assets folder)
   { question: "Listen to the audio. What did you hear?", ja: "音声を聞いてください。何と聞こえましたか？", audio: "assets/q11.mp3", revealAudio: "assets/q11slow.mp3", preview: 15, time: 25, options: { blue: "I have a nice spa.", yellow: "I have a nice bath.", green: "I have a nice bag.", red: "I have an ice bar." }, correctAnswer: "yellow" },
   // 11  (audio: put q12.mp3 in the assets folder)
-  { question: "常識問題です！\n音声をよく聞いてね！\n (Lion = ライオン)", audio: "assets/q12.mp3", preview: 15, time: 30, options: { blue: "0", yellow: "5", green: "6", red: "11" }, correctAnswer: "blue" },
+  { question: "常識問題です！\n音声をよく聞いてね！\n (Lion = ライオン)", audio: "assets/q12.mp3", preview: 15, time: 30, options: { blue: "5", yellow: "6", green: "11", red: "0" }, correctAnswer: "red" },
   // 12
-  { question: "数学問題です！\nEmily had 50 stickers (シール). She gave her friend 10 stickers. Emily's teacher gave Emily 2 stickers, but Emily lost them.\nHow many stickers does Emily have now?", ja: "", options: { blue: "36 stickers.", yellow: "50 stickers", green: "40 stickers", red: "44 stickers" }, correctAnswer: "green", preview: 30, time: 30 },
+  { question: "数学問題です！\nEmily had 50 stickers (シール). She gave her friend 10 stickers. Emily's teacher gave Emily 2 stickers, but Emily lost them.\nHow many stickers does Emily have now?", ja: "", options: { blue: "40 stickers", yellow: "36 stickers.", green: "50 stickers", red: "44 stickers" }, correctAnswer: "blue", preview: 30, time: 30 },
  // 13  (2 answers)
-  { question: "Which TWO animals lay eggs?\n(ランナー2人で答えるとポイント2倍！)", ja: "卵を産む動物はどれでしょうか？", options: { blue: "Snake", yellow: "Dog", green: "Chicken", red: "Rabbit" }, correctAnswer: ["blue", "green"] },
+  { question: "Which TWO animals lay eggs?\n(ランナー2人で答えるとポイント2倍！)", ja: "卵を産む動物はどれでしょうか？", options: { blue: "Dog", yellow: "Snake", green: "Chicken", red: "Rabbit" }, correctAnswer: ["yellow", "green"] },
   // 14 
-  { question: "Guess the country!", ja: "これらの写真は、どこの国でしょうか？", options: { blue: "Egypt", yellow: "Turkey", green: "Morocco", red: "Greece" }, correctAnswer: ["yellow"] },
+  { question: "Guess the country!", slides: ["assets/turkey_1.png", "assets/turkey_2.png", "assets/turkey_3.png", "assets/turkey_4.png"], ja: "これらの写真は、どこの国でしょうか？", options: { blue: "Egypt", yellow: "Turkey", green: "Morocco", red: "Greece" }, correctAnswer: "yellow" },
   // 15  (every answer is correct)
   { question: "Did you enjoy Furano English Camp?", ja: "当てはまるものをすべて選びましょう。", options: { blue: "Yes!", yellow: "Of course!", green: "I enjoyed it very much!", red: "I want more!" }, correctAnswer: ["blue", "yellow", "green", "red"] }
 ];
