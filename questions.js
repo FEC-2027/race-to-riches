@@ -19,13 +19,13 @@ const questions = [
   // 5
   { question: "Which translation is wrong?", ja: "英語と日本語の訳の組み合わせが間違っているものはどれですか？", options: { blue: "会う — meet", yellow: "木曜日 — Thursday", green: "金 — king", red: "買う — buy" }, correctAnswer: "green" },
   // 6  (2 answers)
-  { question: "Which TWO animals can fly?\n(ランナー2人で答えるとポイント2倍！)", ja: "飛べる動物はどれでしょうか?", options: { blue: "Eagle", yellow: "Penguin", green: "Ostrich", red: "Crow" }, correctAnswer: ["blue", "red"] },
+  { question: "Which TWO animals can fly?\nランナー2人で答えると\nポイント2倍！", ja: "飛べる動物はどれでしょうか?", options: { blue: "Eagle", yellow: "Penguin", green: "Ostrich", red: "Parrot" }, correctAnswer: ["blue", "red"] },
   // 7  (3 answers)
-  { question: "What does a plant need to live and grow?\n(当てはまるものをすべて選びましょう。)", ja: "植物が生きるために必要なものは何ですか？", options: { blue: "Sunlight", yellow: "Salt", green: "Air", red: "Water" }, correctAnswer: ["blue", "green", "red"] },
+  { question: "What does a plant need to live and grow?\n当てはまるものを\nすべて選びましょう。", ja: "植物が生きるために必要なものは何ですか？", options: { blue: "Sunlight", yellow: "Salt", green: "Air", red: "Water" }, correctAnswer: ["blue", "green", "red"] },
   // 8
-  { question: "Which of these countries does NOT have four seasons\n(spring, summer, fall and winter)?", ja: "", options: { blue: "Singapore", yellow: "America", green: "the U.K.", red: "Japan" }, correctAnswer: "blue" },
+  { question: "Which of these countries DOES NOT have four seasons\n(spring, summer, fall and winter)?", ja: "", options: { blue: "Singapore", yellow: "America", green: "the U.K.", red: "Japan" }, correctAnswer: "blue" },
   // 9  (intro, introImage and revealImage need support in the main game code)
-  { intro: "This is \"レモン\" in Japanese kanji. LOOK CAREFULLY!", preview: 20, introImage: "assets/kanji.png", question: "What is <u>under</u> \"心\"?", ja: "", options: { blue: "木", yellow: "宀部 (うかんむり)", green: "皿", red: "丁" }, correctAnswer: "green", revealImage: "assets/kanji.png" },
+  { intro: "This is \"レモン\" in Japanese kanji. \nLOOK CAREFULLY!", preview: 20, introImage: "assets/kanji.png", question: "What is <u>under</u> \"心\"?", ja: "", options: { blue: "木", yellow: "宀部 (うかんむり)", green: "皿", red: "丁" }, correctAnswer: "green", revealImage: "assets/kanji.png" },
     // 10  (audio question: put q11.mp3 in the assets folder)
   { question: "Listen to the audio. What did you hear?", ja: "音声を聞いてください。何と聞こえましたか？", audio: "assets/q11.mp3", revealAudio: "assets/q11slow.mp3", preview: 15, time: 25, options: { blue: "I have a nice spa.", yellow: "I have a nice bath.", green: "I have a nice bag.", red: "I have an ice bar." }, correctAnswer: "yellow" },
   // 11  (audio: put q12.mp3 in the assets folder)
@@ -37,7 +37,7 @@ const questions = [
   // 14 
   { question: "Guess the country!", slides: ["assets/turkey_1.png", "assets/turkey_2.png", "assets/turkey_3.png", "assets/turkey_4.png"], ja: "これらの写真は、どこの国でしょうか？", options: { blue: "Egypt", yellow: "Turkey", green: "Morocco", red: "Greece" }, correctAnswer: "yellow" },
   // 15  (every answer is correct)
-  { question: "Did you enjoy Furano English Camp?", ja: "当てはまるものをすべて選びましょう。", options: { blue: "Yes!", yellow: "Of course!", green: "I enjoyed it very much!", red: "I want more!" }, correctAnswer: ["blue", "yellow", "green", "red"] }
+  { question: "Did you enjoy Furano English Camp?", ja: "当てはまるものをすべて選びましょう。", options: { blue: "Yes!", yellow: "Of course!", green: "Yes, I enjoyed it very much!", red: "I'm having so much fun!" }, correctAnswer: ["blue", "yellow", "green", "red"] }
 ];
 
 // RACE TO RICHES – PRACTICE QUESTION. Shown once, right after the homepage button, before Question 1.
