@@ -29,11 +29,11 @@ const questions = [
     // 10  (audio question: put q11.mp3 in the assets folder)
   { question: "Listen to the audio. What did you hear?", ja: "音声を聞いてください。何と聞こえましたか？", audio: "assets/q11.mp3", revealAudio: "assets/q11slow.mp3", preview: 15, time: 25, options: { blue: "I have a nice spa.", yellow: "I have a nice bath.", green: "I have a nice bag.", red: "I have an ice bar." }, correctAnswer: "yellow" },
   // 11  (audio: put q12.mp3 in the assets folder)
-  { question: "常識問題です！\n音声をよく聞いてね！\n (Lion = ライオン)", audio: "assets/q12.mp3", preview: 15, time: 30, options: { blue: "5", yellow: "6", green: "11", red: "0" }, correctAnswer: "red" },
+  { question: "常識問題です！\nLISTEN CAREFULLY！\n (Lion = ライオン)", audio: "assets/q12.mp3", preview: 15, time: 30, options: { blue: "5", yellow: "6", green: "11", red: "0" }, correctAnswer: "red" },
   // 12
-  { question: "数学問題です！\nEmily had 50 stickers (シール). She gave 10 stickers to her friend. Emily's teacher gave her 2 stickers, but she lost them.\nHow many stickers does Emily have now?", ja: "", options: { blue: "40 stickers", yellow: "36 stickers", green: "50 stickers", red: "44 stickers" }, correctAnswer: "blue", preview: 30, time: 30 },
+  { question: "MATH TIME！\nEmily had 50 stickers (シール). She gave 10 stickers to her friend. Emily's teacher gave her 2 stickers, but she lost them.\nHow many stickers does Emily have now?", ja: "", options: { blue: "40 stickers", yellow: "36 stickers", green: "50 stickers", red: "44 stickers" }, correctAnswer: "blue", preview: 30, time: 30 },
  // 13  (2 answers)
-  { question: "Which TWO animals lay eggs?\n(ランナー2人で答えるとポイント2倍！)", ja: "卵を産む動物はどれでしょうか？", options: { blue: "Dog", yellow: "Snake", green: "Chicken", red: "Rabbit" }, correctAnswer: ["yellow", "green"] },
+  { question: "Which TWO animals lay eggs?\nランナー2人で答えると\nポイント2倍！", ja: "卵を産む動物はどれでしょうか？", options: { blue: "Dog", yellow: "Snake", green: "Chicken", red: "Rabbit" }, correctAnswer: ["yellow", "green"] },
   // 14 
   { question: "Guess the country!", slides: ["assets/turkey_1.png", "assets/turkey_2.png", "assets/turkey_3.png", "assets/turkey_4.png"], ja: "これらの写真は、どこの国でしょうか？", options: { blue: "Egypt", yellow: "Turkey", green: "Morocco", red: "Greece" }, correctAnswer: "yellow" },
   // 15  (every answer is correct)
