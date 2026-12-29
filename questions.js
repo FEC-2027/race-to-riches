@@ -25,7 +25,7 @@ const questions = [
   // 8
   { question: "Which of these countries does NOT have four seasons\n(spring, summer, fall and winter)?", ja: "", options: { blue: "Singapore", yellow: "America", green: "the U.K.", red: "Japan" }, correctAnswer: "blue" },
   // 9  (intro, introImage and revealImage need support in the main game code)
-  { intro: "This is "レモン” in Japanese kanji. LOOK CAREFULLY!", introImage: "assets/kanji.png", question: "What is <u>under</u> "心"?", ja: "", options: { blue: "木", yellow: "宀部 (うかんむり)", green: "皿", red: "丁" }, correctAnswer: "green", revealImage: "assets/kanji-taito.png" },
+  { intro: "This is \"レモン\" in Japanese kanji. LOOK CAREFULLY!", preview: 20, introImage: "assets/kanji.png", question: "What is <u>under</u> \"心\"?", ja: "", options: { blue: "木", yellow: "宀部 (うかんむり)", green: "皿", red: "丁" }, correctAnswer: "green", revealImage: "assets/kanji.png" },
     // 10  (audio question: put q11.mp3 in the assets folder)
   { question: "Listen to the audio. What did you hear?", ja: "音声を聞いてください。何と聞こえましたか？", audio: "assets/q11.mp3", revealAudio: "assets/q11slow.mp3", preview: 15, time: 25, options: { blue: "I have a nice spa.", yellow: "I have a nice bath.", green: "I have a nice bag.", red: "I have an ice bar." }, correctAnswer: "yellow" },
   // 11  (audio: put q12.mp3 in the assets folder)
