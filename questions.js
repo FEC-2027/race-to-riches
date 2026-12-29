@@ -27,7 +27,7 @@ const questions = [
   // 10  (intro, introImage and revealImage need support in the main game code)
   { intro: "This Japanese kanji is read 'taito', 'daito' or 'otodo'. Look carefully!", introImage: "assets/kanji-taito.png", question: "How many \"dragons\" are there in the kanji?", ja: "", options: { blue: "two", yellow: "three", green: "four", red: "five" }, correctAnswer: "yellow", revealImage: "assets/kanji-taito.png" },
     // 11  (audio question: put q11.mp3 in the assets folder)
-  { question: "Listen to the audio. What did you hear?", ja: "音声を聞いてください。何と聞こえましたか？", audio: "assets/q11.mp3", revealAudio: "assets/q11slow.mp3", preview: 15, time: 25, options: { blue: "I have a nice spa.", yellow: "I have a nice bath.", green: "I have a nice bag.", red: "I have a nice spa." }, correctAnswer: "yellow" },
+  { question: "Listen to the audio. What did you hear?", ja: "音声を聞いてください。何と聞こえましたか？", audio: "assets/q11.mp3", revealAudio: "assets/q11slow.mp3", preview: 15, time: 25, options: { blue: "I have a nice spa.", yellow: "I have a nice bath.", green: "I have a nice bag.", red: "I have an ice bar." }, correctAnswer: "yellow" },
   // 12  (audio: put q12.mp3 in the assets folder)
   { question: "常識問題です！音声をよく聞いてね！\n (Lion = ライオン)", ja: "", audio: "assets/q12.mp3", preview: 15, time: 30, options: { blue: "0", yellow: "5", green: "6", red: "11" }, correctAnswer: "blue" },
   // 13
