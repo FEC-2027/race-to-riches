@@ -13,9 +13,9 @@ const questions = [
   // 2  (directions: put map.jfif in the assets folder)
   { question: "Go straight for 1 block. Turn right.\nGo straight for 1 block. Turn left.\nGo straight for 2 blocks.\nYou can see it on your right.", image: "assets/map.jfif", options: { blue: "It's a castle.", yellow: "It's a shrine.", green: "It's a restaurant.", red: "It's a cake shop." }, correctAnswer: "blue" },
   // 3
-  { question: "Which month is missing?\nJanuary · February · March · April · May · July\nAugust · September · October · November · December", ja: "抜けている月は何月ですか？", options: { blue: "4月", yellow: "8月", green: "10月", red: "6月" }, correctAnswer: "red" },
+  { question: "Which month is missing?\nJanuary · February · March · April · May · July ·August · September · October · November · December", ja: "抜けている月は何月ですか？", options: { blue: "4月", yellow: "8月", green: "10月", red: "6月" }, correctAnswer: "red" },
   // 4
-  { question: "Which month is missing?\n9月 · 6月 · 3月 · 4月 · 2月 · 1月\n12月 · 8月 · 5月 · 11月 · 7月", ja: "抜けている月は何月ですか？", options: { blue: "June", yellow: "October", green: "August", red: "December" }, correctAnswer: "yellow" },
+  { question: "Which month is missing?\n9月 · 6月 · 3月 · 4月 · 2月 · 1月 ·12月 · 8月 · 5月 · 11月 · 7月", ja: "抜けている月は何月ですか？", options: { blue: "June", yellow: "October", green: "August", red: "December" }, correctAnswer: "yellow" },
   // 5
   { question: "Which translation is wrong?", ja: "英語と日本語の訳の組み合わせが間違っているものはどれですか？", options: { blue: "会う — meet", yellow: "木曜日 — Thursday", green: "金 — king", red: "買う — buy" }, correctAnswer: "green" },
   // 6  (2 answers)
